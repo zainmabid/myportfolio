@@ -1056,6 +1056,33 @@ export const PORTFOLIO_DATA: PortfolioData = {
 
   certifications: [
     {
+        "id": "cert-cisco-intro-cybersecurity",
+        "group": "Cloud, network and security",
+        "issuer": "Cisco Networking Academy",
+        "title": "Introduction to Cybersecurity",
+        "year": "2026",
+        "credentialUrl": "/certifications/Cisco_Introduction_to_Cybersecurity.pdf",
+        "issuerLogo": "/logos/cisco.png"
+    },
+    {
+        "id": "cert-cisco-data-analytics-essentials",
+        "group": "Business and project",
+        "issuer": "Cisco Networking Academy",
+        "title": "Data Analytics Essentials",
+        "year": "2026",
+        "credentialUrl": "/certifications/Cisco_Data_Analytics_Essentials.pdf",
+        "issuerLogo": "/logos/cisco.png"
+    },
+    {
+        "id": "cert-cisco-digital-awareness",
+        "group": "Cloud, network and security",
+        "issuer": "Cisco Networking Academy",
+        "title": "Digital Awareness",
+        "year": "2026",
+        "credentialUrl": "/certifications/Cisco_Digital_Awareness.pdf",
+        "issuerLogo": "/logos/cisco.png"
+    },
+    {
         "id": "cert-unido-smart-manufacturing",
         "group": "Business and project",
         "issuer": "UNIDO & AIM Global",
