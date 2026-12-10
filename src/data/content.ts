@@ -2368,7 +2368,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     {
       id: 'bs-cs',
       degree: 'BS, Computer Science',
-      institution: 'PMAS University Institute of Information Technology',
+      institution: 'University Institute of Information Technology',
       location: 'Rawalpindi, Pakistan',
       badgeTag: 'Engineering Foundation',
       timeline: 'Graduated: 2015',
