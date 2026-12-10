@@ -12,9 +12,9 @@ export interface DossierBadgeItem {
 
 const FILTER_GROUPS: BadgeGroup[] = [
   'All',
-  'Cisco Networking Academy',
+  'CISCO Networking Academy',
   'Cloud, Security & Agile',
-  'Credly (PMI & IBM)',
+  'PMI & IBM',
   'Google Cloud & Gemini',
   'Internet Society (ISOC)'
 ];

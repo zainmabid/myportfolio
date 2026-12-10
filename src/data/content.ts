@@ -141,8 +141,8 @@ export interface EducationItem {
 
 export type BadgeGroup =
   | 'All'
-  | 'Cisco Networking Academy'
-  | 'Credly (PMI & IBM)'
+  | 'CISCO Networking Academy'
+  | 'PMI & IBM'
   | 'Google Cloud & Gemini'
   | 'Internet Society (ISOC)'
   | 'Cloud, Security & Agile';
@@ -153,8 +153,8 @@ export interface VerifiedBadge {
   shortLabel?: string;
   issuer: string;
   group:
-    | 'Cisco Networking Academy'
-    | 'Credly (PMI & IBM)'
+    | 'CISCO Networking Academy'
+    | 'PMI & IBM'
     | 'Google Cloud & Gemini'
     | 'Internet Society (ISOC)'
     | 'Cloud, Security & Agile';
@@ -1058,7 +1058,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     {
         "id": "cert-cisco-intro-cybersecurity",
         "group": "Cloud, network and security",
-        "issuer": "Cisco Networking Academy",
+        "issuer": "CISCO Networking Academy",
         "title": "Introduction to Cybersecurity",
         "year": "2026",
         "credentialUrl": "/certifications/Cisco_Introduction_to_Cybersecurity.pdf",
@@ -1067,7 +1067,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     {
         "id": "cert-cisco-data-analytics-essentials",
         "group": "Business and project",
-        "issuer": "Cisco Networking Academy",
+        "issuer": "CISCO Networking Academy",
         "title": "Data Analytics Essentials",
         "year": "2026",
         "credentialUrl": "/certifications/Cisco_Data_Analytics_Essentials.pdf",
@@ -1076,7 +1076,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     {
         "id": "cert-cisco-digital-awareness",
         "group": "Cloud, network and security",
-        "issuer": "Cisco Networking Academy",
+        "issuer": "CISCO Networking Academy",
         "title": "Digital Awareness",
         "year": "2026",
         "credentialUrl": "/certifications/Cisco_Digital_Awareness.pdf",
@@ -1676,63 +1676,141 @@ export const PORTFOLIO_DATA: PortfolioData = {
 
   badges: [
     {
+      id: 'cisco-endpoint-security',
+      title: 'CISCO — Endpoint Security',
+      shortLabel: 'CISCO — Endpoint Security',
+      issuer: 'CISCO Networking Academy',
+      group: 'CISCO Networking Academy',
+      date: '2026',
+      badgeUrl: '',
+      image: '/badges/cisco/endpoint-security.png',
+      category: 'Cybersecurity',
+      verificationType: 'CISCO Verified',
+      description: 'Verified CISCO Networking Academy credential in endpoint protection, system hardening, and malware defense.'
+    },
+    {
+      id: 'cisco-ai-fundamentals-language-vision',
+      title: 'CISCO — AI Fundamentals: Language & Vision',
+      shortLabel: 'CISCO — AI Fundamentals: Language & Vision',
+      issuer: 'CISCO Networking Academy & IBM SkillsBuild',
+      group: 'CISCO Networking Academy',
+      date: '2026',
+      badgeUrl: '',
+      image: '/badges/cisco/ai-fundamentals-language-vision.png',
+      category: 'Artificial Intelligence',
+      verificationType: 'CISCO Verified',
+      description: 'Verified CISCO Networking Academy & IBM SkillsBuild credential in natural language processing and computer vision.'
+    },
+    {
+      id: 'cisco-managing-business-venture',
+      title: 'CISCO — Managing a Business Venture',
+      shortLabel: 'CISCO — Managing a Business Venture',
+      issuer: 'CISCO Networking Academy',
+      group: 'CISCO Networking Academy',
+      date: '2026',
+      badgeUrl: '',
+      image: '/badges/cisco/managing-a-business-venture.png',
+      category: 'Business & Entrepreneurship',
+      verificationType: 'CISCO Verified',
+      description: 'Verified CISCO Networking Academy credential in venture management, operations strategy, and business growth.'
+    },
+    {
+      id: 'ibm-cybersecurity-fundamentals',
+      title: 'IBM — Cybersecurity Fundamentals',
+      shortLabel: 'IBM — Cybersecurity Fundamentals',
+      issuer: 'IBM SkillsBuild',
+      group: 'PMI & IBM',
+      date: '2026',
+      badgeUrl: '',
+      image: '/badges/ibm/cybersecurity-fundamentals.png',
+      category: 'Cybersecurity',
+      verificationType: 'IBM Verified',
+      description: 'Verified IBM SkillsBuild credential in foundational cybersecurity concepts, threat landscapes, and defense controls.'
+    },
+    {
+      id: 'ibm-project-management-fundamentals',
+      title: 'IBM — Project Management Fundamentals',
+      shortLabel: 'IBM — Project Management Fundamentals',
+      issuer: 'IBM SkillsBuild',
+      group: 'PMI & IBM',
+      date: '2026',
+      badgeUrl: '',
+      image: '/badges/ibm/project-management-fundamentals.png',
+      category: 'Project Management',
+      verificationType: 'IBM Verified',
+      description: 'Verified IBM SkillsBuild credential in project lifecycle governance, scope planning, and stakeholder delivery.'
+    },
+    {
+      id: 'ibm-lifelong-professional-skills',
+      title: 'IBM — Lifelong Professional Skills',
+      shortLabel: 'IBM — Lifelong Professional Skills',
+      issuer: 'IBM SkillsBuild',
+      group: 'PMI & IBM',
+      date: '2026',
+      badgeUrl: '',
+      image: '/badges/ibm/lifelong-professional-skills.png',
+      category: 'Leadership & Professional Skills',
+      verificationType: 'IBM Verified',
+      description: 'Verified IBM SkillsBuild credential in executive communication, adaptability, and continuous professional development.'
+    },
+    {
       id: 'cisco-intro-cybersecurity',
-      title: 'Cisco — Introduction to Cybersecurity',
-      shortLabel: 'Cisco — Intro to Cybersecurity',
-      issuer: 'Cisco Networking Academy',
-      group: 'Cisco Networking Academy',
+      title: 'CISCO — Introduction to Cybersecurity',
+      shortLabel: 'CISCO — Intro to Cybersecurity',
+      issuer: 'CISCO Networking Academy',
+      group: 'CISCO Networking Academy',
       date: '2026',
       badgeUrl: '',
       image: '/badges/cisco/introduction-to-cybersecurity.png',
       category: 'Cybersecurity',
-      verificationType: 'Cisco Verified',
-      description: 'Verified Cisco Networking Academy credential in foundational cybersecurity concepts, network defense, and threat mitigation.'
+      verificationType: 'CISCO Verified',
+      description: 'Verified CISCO Networking Academy credential in foundational cybersecurity concepts, network defense, and threat mitigation.'
     },
     {
       id: 'cisco-data-analytics-essentials',
-      title: 'Cisco — Data Analytics Essentials',
-      shortLabel: 'Cisco — Data Analytics Essentials',
-      issuer: 'Cisco Networking Academy',
-      group: 'Cisco Networking Academy',
+      title: 'CISCO — Data Analytics Essentials',
+      shortLabel: 'CISCO — Data Analytics Essentials',
+      issuer: 'CISCO Networking Academy',
+      group: 'CISCO Networking Academy',
       date: '2026',
       badgeUrl: '',
       image: '/badges/cisco/data-analytics-essentials.png',
       category: 'Data Analytics',
-      verificationType: 'Cisco Verified',
-      description: 'Verified Cisco Networking Academy credential in data analytics workflows, transformation, SQL, and visualization.'
+      verificationType: 'CISCO Verified',
+      description: 'Verified CISCO Networking Academy credential in data analytics workflows, transformation, SQL, and visualization.'
     },
     {
       id: 'cisco-digital-safety-security',
-      title: 'Cisco — Digital Safety & Security Awareness',
-      shortLabel: 'Cisco — Digital Safety & Security',
-      issuer: 'Cisco Networking Academy',
-      group: 'Cisco Networking Academy',
+      title: 'CISCO — Digital Safety & Security Awareness',
+      shortLabel: 'CISCO — Digital Safety & Security',
+      issuer: 'CISCO Networking Academy',
+      group: 'CISCO Networking Academy',
       date: '2026',
       badgeUrl: '',
       image: '/badges/cisco/digital-safety-security-awareness.png',
       category: 'Digital Security',
-      verificationType: 'Cisco Verified',
-      description: 'Verified Cisco Networking Academy credential in digital safety, privacy hygiene, and online threat protection.'
+      verificationType: 'CISCO Verified',
+      description: 'Verified CISCO Networking Academy credential in digital safety, privacy hygiene, and online threat protection.'
     },
     {
       id: 'cisco-digital-awareness',
-      title: 'Cisco — Digital Awareness',
-      shortLabel: 'Cisco — Digital Awareness',
-      issuer: 'Cisco Networking Academy',
-      group: 'Cisco Networking Academy',
+      title: 'CISCO — Digital Awareness',
+      shortLabel: 'CISCO — Digital Awareness',
+      issuer: 'CISCO Networking Academy',
+      group: 'CISCO Networking Academy',
       date: '2026',
       badgeUrl: '',
       image: '/badges/cisco/digital-awareness.png',
       category: 'Digital Literacy',
-      verificationType: 'Cisco Verified',
-      description: 'Verified Cisco Networking Academy credential in digital literacy, modern collaboration tools, and responsible technology use.'
+      verificationType: 'CISCO Verified',
+      description: 'Verified CISCO Networking Academy credential in digital literacy, modern collaboration tools, and responsible technology use.'
     },
         {
                 "id": "credly-pmi-agile",
                 "shortLabel": "PMI — Agile Project Management",
                 "title": "Fundamentals of Agile Project Management",
                 "issuer": "Project Management Institute (PMI)",
-                "group": "Credly (PMI & IBM)",
+                "group": "PMI & IBM",
                 "date": "Oct 10, 2023",
                 "badgeUrl": "https://www.credly.com/badges/8e4cddd0-444a-4591-8d8d-83d76ed8db8e",
                 "image": "/badges/credly/pmi-agile-kickoff.png",
@@ -1745,7 +1823,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
                 "shortLabel": "PMI — Predictive Project Management",
                 "title": "Fundamentals of Predictive Project Management",
                 "issuer": "Project Management Institute (PMI)",
-                "group": "Credly (PMI & IBM)",
+                "group": "PMI & IBM",
                 "date": "Oct 10, 2023",
                 "badgeUrl": "https://www.credly.com/badges/0ad612f0-4cac-46ab-93cd-977ffa0ba240",
                 "image": "/badges/credly/pmi-predictive-kickoff.png",
@@ -1758,7 +1836,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
                 "shortLabel": "IBM — Cloud Essentials",
                 "title": "Cloud Essentials",
                 "issuer": "IBM",
-                "group": "Credly (PMI & IBM)",
+                "group": "PMI & IBM",
                 "date": "Oct 06, 2023",
                 "badgeUrl": "https://www.credly.com/badges/245974d3-32f8-44ed-9a9c-807def3e3ca3",
                 "image": "/badges/credly/ibm-cloud-essentials.png",
