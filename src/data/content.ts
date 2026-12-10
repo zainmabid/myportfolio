@@ -141,6 +141,7 @@ export interface EducationItem {
 
 export type BadgeGroup =
   | 'All'
+  | 'Cisco Networking Academy'
   | 'Credly (PMI & IBM)'
   | 'Google Cloud & Gemini'
   | 'Internet Society (ISOC)'
@@ -149,8 +150,14 @@ export type BadgeGroup =
 export interface VerifiedBadge {
   id: string;
   title: string;
+  shortLabel?: string;
   issuer: string;
-  group: 'Credly (PMI & IBM)' | 'Google Cloud & Gemini' | 'Internet Society (ISOC)' | 'Cloud, Security & Agile';
+  group:
+    | 'Cisco Networking Academy'
+    | 'Credly (PMI & IBM)'
+    | 'Google Cloud & Gemini'
+    | 'Internet Society (ISOC)'
+    | 'Cloud, Security & Agile';
   date: string;
   badgeUrl: string;
   image: string;
@@ -1641,8 +1648,61 @@ export const PORTFOLIO_DATA: PortfolioData = {
   isocProfileUrl: 'https://www.credential.net/profile/zainabid193990/wallet',
 
   badges: [
+    {
+      id: 'cisco-intro-cybersecurity',
+      title: 'Cisco — Introduction to Cybersecurity',
+      shortLabel: 'Cisco — Intro to Cybersecurity',
+      issuer: 'Cisco Networking Academy',
+      group: 'Cisco Networking Academy',
+      date: '2026',
+      badgeUrl: '',
+      image: '/badges/cisco/introduction-to-cybersecurity.png',
+      category: 'Cybersecurity',
+      verificationType: 'Cisco Verified',
+      description: 'Verified Cisco Networking Academy credential in foundational cybersecurity concepts, network defense, and threat mitigation.'
+    },
+    {
+      id: 'cisco-data-analytics-essentials',
+      title: 'Cisco — Data Analytics Essentials',
+      shortLabel: 'Cisco — Data Analytics Essentials',
+      issuer: 'Cisco Networking Academy',
+      group: 'Cisco Networking Academy',
+      date: '2026',
+      badgeUrl: '',
+      image: '/badges/cisco/data-analytics-essentials.png',
+      category: 'Data Analytics',
+      verificationType: 'Cisco Verified',
+      description: 'Verified Cisco Networking Academy credential in data analytics workflows, transformation, SQL, and visualization.'
+    },
+    {
+      id: 'cisco-digital-safety-security',
+      title: 'Cisco — Digital Safety & Security Awareness',
+      shortLabel: 'Cisco — Digital Safety & Security',
+      issuer: 'Cisco Networking Academy',
+      group: 'Cisco Networking Academy',
+      date: '2026',
+      badgeUrl: '',
+      image: '/badges/cisco/digital-safety-security-awareness.png',
+      category: 'Digital Security',
+      verificationType: 'Cisco Verified',
+      description: 'Verified Cisco Networking Academy credential in digital safety, privacy hygiene, and online threat protection.'
+    },
+    {
+      id: 'cisco-digital-awareness',
+      title: 'Cisco — Digital Awareness',
+      shortLabel: 'Cisco — Digital Awareness',
+      issuer: 'Cisco Networking Academy',
+      group: 'Cisco Networking Academy',
+      date: '2026',
+      badgeUrl: '',
+      image: '/badges/cisco/digital-awareness.png',
+      category: 'Digital Literacy',
+      verificationType: 'Cisco Verified',
+      description: 'Verified Cisco Networking Academy credential in digital literacy, modern collaboration tools, and responsible technology use.'
+    },
         {
                 "id": "credly-pmi-agile",
+                "shortLabel": "PMI — Agile Project Management",
                 "title": "Fundamentals of Agile Project Management",
                 "issuer": "Project Management Institute (PMI)",
                 "group": "Credly (PMI & IBM)",
@@ -1655,6 +1715,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
         },
         {
                 "id": "credly-pmi-predictive",
+                "shortLabel": "PMI — Predictive Project Management",
                 "title": "Fundamentals of Predictive Project Management",
                 "issuer": "Project Management Institute (PMI)",
                 "group": "Credly (PMI & IBM)",
@@ -1667,6 +1728,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
         },
         {
                 "id": "credly-ibm-cloud",
+                "shortLabel": "IBM — Cloud Essentials",
                 "title": "Cloud Essentials",
                 "issuer": "IBM",
                 "group": "Credly (PMI & IBM)",
@@ -1847,6 +1909,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     },
     {
         "id": "badge-fortinet-cybersecurity",
+        "shortLabel": "Fortinet — Cybersecurity Fundamentals",
         "title": "Fortinet Certified Fundamentals in Cybersecurity",
         "issuer": "Fortinet Training Institute",
         "group": "Cloud, Security & Agile",
@@ -1859,6 +1922,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     },
     {
         "id": "badge-ibm-cloud-essentials",
+        "shortLabel": "IBM — Cloud Core Certified",
         "title": "IBM Cloud Core Certified",
         "issuer": "IBM",
         "group": "Cloud, Security & Agile",
@@ -1871,6 +1935,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     },
     {
         "id": "badge-scrum-at-scale",
+        "shortLabel": "Scrum@Scale® Practitioner",
         "title": "Certified Scrum@Scale Practitioner",
         "issuer": "Scrum@Scale",
         "group": "Cloud, Security & Agile",
@@ -1883,6 +1948,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     },
     {
         "id": "badge-scrum-master-csm",
+        "shortLabel": "CSM® — Certified ScrumMaster",
         "title": "Certified ScrumMaster® (CSM)",
         "issuer": "Scrum Alliance",
         "group": "Cloud, Security & Agile",
@@ -1895,6 +1961,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     },
     {
         "id": "badge-scrum-master-smc",
+        "shortLabel": "SMC — Scrum Master Certified",
         "title": "Scrum Master Certified (SMC)",
         "issuer": "SCRUMstudy",
         "group": "Cloud, Security & Agile",
