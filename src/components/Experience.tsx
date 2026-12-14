@@ -7,7 +7,6 @@ import {
   Sparkles,
   ChevronRight
 } from 'lucide-react';
-import { PORTFOLIO_DATA } from '@/data/content';
 
 interface CareerMilestone {
   id: string;
@@ -15,6 +14,7 @@ interface CareerMilestone {
   phase: string;
   role: string;
   designation: string;
+  subtitle: string;
   company: string;
   city: string;
   dates: string;
@@ -26,177 +26,142 @@ interface CareerMilestone {
   details: string[];
 }
 
-export const Experience: React.FC = () => {
-  // 8 Career Milestones mapped chronologically (01 Genesis -> 08 Today)
-  const milestones: CareerMilestone[] = [
-    {
-      id: 'attock-refinery',
-      num: '01',
-      phase: '01 — GENESIS',
-      role: 'Engineering Intern (Refinery Operations & Technical Services)',
-      designation: 'Engineering Intern',
-      company: 'Attock Refinery Limited',
-      city: 'Rawalpindi, Pakistan',
-      dates: 'Aug 2009 — Oct 2009',
-      year: '2009',
-      signalTag: 'SIGNAL // INDUSTRIAL ROOTS',
-      signalValue: 'Process Engineering & Safety Protocols',
-      summary:
-        'Formative industrial immersion within Pakistan’s premier crude oil refining complex. Gained firsthand operational exposure to heavy process engineering, distributed instrumentation, cross-functional safety protocols, and rigorous quality inspection on live plant floors.',
-      details: [
-        'Shadowed senior process engineers across crude distillation units, monitoring flow rates, temperature gradients, and pressure differentials',
-        'Inspected electrical, mechanical, and safety instrumentation across active hydrocarbon processing units',
-        'Documented preventative maintenance routines, emergency shutdown protocols, and industrial environmental safety SOPs'
-      ]
-    },
-    {
-      id: 'rational-engineering',
-      num: '02',
-      phase: '02 — FOUNDATION',
-      role: 'Operations & IT Systems Lead',
-      designation: 'Operations & IT Systems Lead',
-      company: 'Rational Engineering Pvt. Ltd.',
-      city: 'Islamabad / Rawalpindi, Pakistan',
-      dates: 'May 2011 — Jan 2015',
-      year: '2011–15',
-      signalTag: 'SIGNAL // OPERATIONAL RESILIENCE',
-      signalValue: 'Full-Spectrum Business Execution',
-      summary:
-        'Formative multi-disciplinary leadership within the family-owned industrial engineering enterprise. Spearheaded internal IT infrastructure, administrative workflows, corporate documentation, web presence, and digital marketing while mastering grassroots business execution.',
-      details: [
-        'Managed end-to-end administrative operations, corporate documentation, regulatory compliance, and client contracts across engineering projects',
-        'Architected and maintained the internal IT network, workstation deployments, systems backup, and digital communications pipelines',
-        'Designed and launched the company’s corporate website, digital brand presence, and social media marketing strategy from the ground up',
-        'Served as the hands-on operational hub connecting technical site teams, procurement, and management — forging deep expertise in commercial acumen, vendor handling, and real-world business resilience'
-      ]
-    },
-    {
-      id: 'tritech',
-      num: '03',
-      phase: '03 — INFRASTRUCTURE',
-      role: 'Admin Manager IT',
-      designation: 'Admin Manager IT',
-      company: 'Tri Tech (Pvt.) Ltd.',
-      city: 'Lahore, Pakistan',
-      dates: 'Nov 2015 — May 2017',
-      year: '2015–17',
-      signalTag: 'SIGNAL // SYSTEMS GOVERNANCE',
-      signalValue: 'Infrastructure SOPs & Redundancy',
-      summary:
-        'Introduced SOPs and documentation, managed user access and storage, set up backup and restore procedures, and maintained structured IT service continuity.',
-      details: [
-        'Instituted baseline IT infrastructure security controls, user permission hierarchies, and backup redundancy',
-        'Drafted company-wide IT compliance documentation, workstation provisioning guidelines, and hardware maintenance protocols'
-      ]
-    },
-    {
-      id: 'eccountax',
-      num: '04',
-      phase: '04 — GOVERNANCE',
-      role: 'Project Coordinator and IT Consultant',
-      designation: 'Project Coordinator & IT Consultant',
-      company: 'Eccountax',
-      city: 'Lahore, Pakistan',
-      dates: 'Jun 2017 — Jun 2019',
-      year: '2017–19',
-      signalTag: 'SIGNAL // CLIENT DELIVERY',
-      signalValue: 'Milestone Governance & Digital Roadmaps',
-      summary:
-        'Coordinated project timelines and stakeholders; advised clients on technical solutions, cloud migrations, and workflow optimizations.',
-      details: [
-        'Maintained structured project milestones, risk registers, and cross-departmental delivery schedules',
-        'Facilitated client alignment workshops, converting operational requirements into structured IT tasks'
-      ]
-    },
-    {
-      id: 'nexus',
-      num: '05',
-      phase: '05 — EXPANSION',
-      role: 'Technical Sales and Solutions Manager',
-      designation: 'Technical Sales & Solutions Manager',
-      company: 'Nexus Technologies',
-      city: 'Islamabad, Pakistan',
-      dates: 'Nov 2019 — Oct 2023',
-      year: '2019–23',
-      signalTag: 'SIGNAL // ENTERPRISE SCALE',
-      signalValue: 'Multi-Year Software Strategy',
-      summary:
-        'Led business development and enterprise solution sales across industries; architected high-impact technical demonstrations for ERP and automation systems.',
-      details: [
-        'Managed multi-year client relationships, expanding accounts across industrial, commercial, and government sectors',
-        'Led solution architecture presentations, bid tenders, and RFP technical compliance responses',
-        'Bridged commercial targets with technical viability, ensuring zero margin slippage during implementation handoffs'
-      ]
-    },
-    {
-      id: 'erp-presales-consultancy',
-      num: '06',
-      phase: '06 — ARCHITECTURE',
-      role: 'ERP Pre-Sales & Consultancy',
-      designation: 'ERP Pre-Sales & Consultancy',
-      company: 'Confidential',
-      city: 'Lahore, Pakistan',
-      dates: 'May 2024 — May 2025',
-      year: '2024–25',
-      signalTag: 'SIGNAL // ERP INTEGRATION',
-      signalValue: 'Process Gap Analysis & API Integration',
-      summary:
-        'Delivered end-to-end ERP consultancy, pre-sales architecture, business requirement engineering, and system integration roadmaps for enterprise automation and ERP migration clients.',
-      details: [
-        'Spearheaded technical pre-sales, executive requirement scoping, and high-impact proof-of-concept demonstrations for ERP migration clients',
-        'Conducted operational gap analysis across inventory, procurement, supply chain, and production accounting workflows',
-        'Collaborated with engineering to architect API integration paths between legacy databases, edge devices, and cloud ERP systems',
-        'Directed data migration schemas, custom reporting engines, SOP documentation, and hands-on end-user training'
-      ]
-    },
-    {
-      id: 'emergtech',
-      num: '07',
-      phase: '07 — EXECUTION',
-      role: 'COO/CSO and Project Delivery Lead',
-      designation: 'COO / CSO & Delivery Lead',
-      company: 'EmergTech Solutions Pvt. Ltd.',
-      city: 'Lahore, Pakistan',
-      dates: 'Apr 2025 — Jan 2026',
-      year: '2025–26',
-      signalTag: 'SIGNAL // FIELD AUTOMATION',
-      signalValue: 'WIP Tracking & Turnkey RFID Portals',
-      summary:
-        'Ran operational strategy and delivery for RFID, barcode and warehouse automation; led solution design, POCs and deployment coordination; supervised the RFID hardware integration teams on active factory floors.',
-      details: [
-        'Directed cross-functional engineering and installation teams on large-scale RFID portal and handheld rollouts',
-        'Spearheaded technical presales, architectural proof-of-concepts, and client requirement validations',
-        'Established standard operating procedures for UHF tag tuning, reader antenna placement, and site RF surveys'
-      ]
-    },
-    {
-      id: 'zaintegrated-solutions',
-      num: '08',
-      phase: '08 — TODAY',
-      role: 'Founder & Managing Director',
-      designation: 'Founder & Managing Director',
-      company: 'Zaintegrated Solutions',
-      city: 'Lahore, Pakistan',
-      dates: 'Current',
-      year: 'Current',
-      isCurrent: true,
-      signalTag: 'SIGNAL // ACTIVE LEADERSHIP',
-      signalValue: 'Zero-Loss Traceability & Industry 4.0',
-      summary:
-        'Directing enterprise operations consulting, Auto-ID engineering, and software products. Consultant and technical advisor to multiple national and international organizations on physical asset visibility, warehouse automation, and ERP integrations.',
-      details: [
-        'Directing strategic consulting for national and international enterprises scaling physical asset tracking, inventory counts, and supply chain visibility',
-        'Architecting integrated solutions connecting RFID/barcode edge devices with modern cloud ERP and inventory systems',
-        'Delivering vendor-neutral hardware evaluations, middleware architectures, RF site surveys, and turnkey execution roadmaps'
-      ]
-    }
-  ];
+const MILESTONES: CareerMilestone[] = [
+  {
+    id: 'zaintegrated-solutions',
+    num: '01',
+    phase: '01 — TODAY',
+    role: 'Founder & Managing Director',
+    designation: 'Founder & Managing Director',
+    subtitle: 'Zaintegrated Solutions • Enterprise Automation, Auto-ID & Advisory',
+    company: 'Zaintegrated Solutions',
+    city: 'Lahore, Pakistan',
+    dates: 'Current',
+    year: 'Current',
+    isCurrent: true,
+    signalTag: 'SIGNAL // ACTIVE LEADERSHIP',
+    signalValue: 'Zero-Loss Traceability & Industry 4.0',
+    summary:
+      'Directing enterprise operations consulting, Auto-ID engineering, and software products. Consultant and technical advisor to multiple national and international organizations on physical asset visibility, warehouse automation, and ERP integrations.',
+    details: [
+      'Directing strategic consulting for national and international enterprises scaling physical asset tracking, inventory counts, and supply chain visibility',
+      'Architecting integrated solutions connecting RFID/barcode edge devices with modern cloud ERP and inventory systems',
+      'Delivering vendor-neutral hardware evaluations, middleware architectures, RF site surveys, and turnkey execution roadmaps'
+    ]
+  },
+  {
+    id: 'emergtech',
+    num: '02',
+    phase: '02 — INDUSTRY 4.0',
+    role: 'COO / CSO & Delivery Lead',
+    designation: 'COO / CSO & Delivery Lead',
+    subtitle: 'Enterprise Operations, RFID/Barcode Solutions & Industry 4.0',
+    company: 'EmergTech Solutions Pvt. Ltd.',
+    city: 'Lahore, Pakistan',
+    dates: 'Apr 2025 — Jan 2026',
+    year: '2025–26',
+    signalTag: 'SIGNAL // FIELD AUTOMATION',
+    signalValue: 'Warehouse & Production Line Automation',
+    summary:
+      'Led enterprise operations alongside pioneering RFID and Barcode tracking solutions and consultancy—marking the strategic transition into Industry 4.0 by bridging prior infrastructure and ERP expertise with physical asset, warehouse, and production line automation.',
+    details: [
+      'Directed enterprise operations and cross-functional engineering teams on turnkey RFID portals, handheld deployments, warehouse automation, and production line tracking',
+      'Bridged prior IT infrastructure and ERP expertise with physical Auto-ID engineering to deliver end-to-end Industry 4.0 consultancy and rollout roadmaps',
+      'Spearheaded technical pre-sales, architectural proof-of-concepts, UHF tag tuning, antenna placement, and on-site RF survey SOPs'
+    ]
+  },
+  {
+    id: 'erp-presales-consultancy',
+    num: '03',
+    phase: '03 — ARCHITECTURE',
+    role: 'ERP Pre-Sales & Consultancy',
+    designation: 'ERP Pre-Sales & Consultancy',
+    subtitle: 'Enterprise Software & Business Process Solutions',
+    company: 'Confidential',
+    city: 'Lahore, Pakistan',
+    dates: 'May 2024 — May 2025',
+    year: '2024–25',
+    signalTag: 'SIGNAL // ERP INTEGRATION',
+    signalValue: 'Process Gap Analysis & API Integration',
+    summary:
+      'Delivered end-to-end ERP consultancy, pre-sales architecture, business requirement engineering, and system integration roadmaps for enterprise automation and ERP migration clients.',
+    details: [
+      'Spearheaded technical pre-sales, executive requirement scoping, and high-impact proof-of-concept demonstrations for ERP migration clients',
+      'Conducted operational gap analysis across inventory, procurement, supply chain, and production accounting workflows',
+      'Collaborated with engineering to architect API integration paths between legacy databases, edge devices, and cloud ERP systems',
+      'Directed data migration schemas, custom reporting engines, SOP documentation, and hands-on end-user training'
+    ]
+  },
+  {
+    id: 'nexus',
+    num: '04',
+    phase: '04 — INFRASTRUCTURE & TENDERS',
+    role: 'Technical Sales & Solutions Manager',
+    designation: 'Technical Sales & Solutions Manager',
+    subtitle: 'Cloud Hosting, Data Center Infrastructure & Govt/UN Tenders',
+    company: 'Nexus Technologies',
+    city: 'Islamabad, Pakistan',
+    dates: 'Nov 2019 — Oct 2023',
+    year: '2019–23',
+    signalTag: 'SIGNAL // ENTERPRISE SCALE',
+    signalValue: 'Cloud, Data Center & Govt/UN RFPs',
+    summary:
+      'Led technical sales, solution architecture, and institutional account growth across Cloud Hosting, Data Center services, and Enterprise Server Hardware—spearheading complex Government and United Nations tender/RFP proposals.',
+    details: [
+      'Architected and positioned Cloud Hosting, Data Center infrastructure services, and Enterprise Server Hardware solutions across corporate, government, and international accounts',
+      'Led complex Government (PPRA) and United Nations (UN) tender bids, technical compliance matrices, and end-to-end RFP proposal engineering',
+      'Bridged commercial targets with technical feasibility, ensuring zero margin slippage from executive pre-sales through implementation handoffs'
+    ]
+  },
+  {
+    id: 'eccountax',
+    num: '05',
+    phase: '05 — DELIVERY',
+    role: 'Project Coordinator & IT Consultant',
+    designation: 'Project Coordinator & IT Consultant',
+    subtitle: 'IT Infrastructure & Software Delivery',
+    company: 'Eccountax',
+    city: 'Lahore, Pakistan',
+    dates: 'Jun 2017 — Jun 2019',
+    year: '2017–19',
+    signalTag: 'SIGNAL // CLIENT DELIVERY',
+    signalValue: 'Milestone Governance & IT Roadmaps',
+    summary:
+      'Coordinated project timelines, technical deliverables, and stakeholders; advised clients on IT infrastructure upgrades, cloud migrations, and software delivery workflows.',
+    details: [
+      'Maintained structured project milestones, risk registers, and cross-departmental delivery schedules across client engagements',
+      'Facilitated client alignment workshops, translating operational requirements into actionable IT infrastructure and software tasks'
+    ]
+  },
+  {
+    id: 'operations-it-systems',
+    num: '06',
+    phase: '06 — FOUNDATION',
+    role: 'Operations & IT Systems Lead',
+    designation: 'Operations & IT Systems Lead',
+    subtitle: 'IT Administration & Systems Management',
+    company: 'Rational Engineering Pvt. Ltd. & Tri Tech (Pvt.) Ltd.',
+    city: 'Islamabad / Lahore, Pakistan',
+    dates: 'May 2011 — May 2017',
+    year: '2011–17',
+    signalTag: 'SIGNAL // SYSTEMS FOUNDATION',
+    signalValue: 'IT Administration, SOPs & Operations',
+    summary:
+      'Formative multi-disciplinary leadership across IT administration, internal network infrastructure, systems management, SOP governance, and operational execution—building grassroots technical and business resilience.',
+    details: [
+      'Architected and administered internal IT networks, workstation provisioning, access controls, storage hierarchies, and backup/restore redundancy',
+      'Drafted company-wide IT compliance SOPs, corporate documentation, vendor workflows, and hardware maintenance protocols',
+      'Managed end-to-end administrative operations, digital brand presence, and cross-functional coordination between technical site teams and executive management'
+    ]
+  }
+];
 
-  // Default to the current Founder & MD role (08)
-  const [selectedId, setSelectedId] = useState<string>('zaintegrated-solutions');
+export const Experience: React.FC = () => {
+  // Default to 01 — Founder & Managing Director
+  const [selectedId, setSelectedId] = useState<string>(MILESTONES[0].id);
 
   const activeMilestone =
-    milestones.find((m) => m.id === selectedId) || milestones[milestones.length - 1];
+    MILESTONES.find((m) => m.id === selectedId) || MILESTONES[0];
 
   return (
     <section
@@ -228,14 +193,14 @@ export const Experience: React.FC = () => {
 
         {/* The Evolution Matrix: Two Asymmetric Flat Crisp Dark Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-          {/* COLUMN A - THE FOUNDATION (2009 - 2024) */}
+          {/* COLUMN A - THE FOUNDATION (2011 - 2024) */}
           <div className="p-8 rounded-2xl border border-slate-800 bg-[#131B2E] flex flex-col justify-between shadow-md hover:border-slate-700 transition-all duration-200">
             <div>
               <div className="flex items-center justify-between pb-3 mb-5 border-b border-slate-800">
                 <span className="font-mono text-xs uppercase font-medium tracking-wider text-[#94A3B8]">
                   [ THE FOUNDATION ]
                 </span>
-                <span className="font-mono text-xs text-[#94A3B8]">2009 — 2024</span>
+                <span className="font-mono text-xs text-[#94A3B8]">2011 — 2024</span>
               </div>
 
               <h3 className="font-heading text-xl font-bold text-white tracking-[-0.02em] mb-3">
@@ -243,13 +208,13 @@ export const Experience: React.FC = () => {
               </h3>
 
               <p className="text-base text-[#94A3B8] leading-relaxed font-normal">
-                Over a decade operating across industrial operations, enterprise software, and systems integration. Grounded in grassroots engineering management, C-suite business alignment, and scaled architectures.
+                Over a decade operating across industrial operations, cloud &amp; data center infrastructure, enterprise software, and systems integration. Grounded in executive delivery, Govt/UN tenders, and scaled architectures.
               </p>
             </div>
 
             <div className="mt-6 pt-4 border-t border-slate-800 flex items-center gap-2 font-mono text-[11px] text-[#94A3B8]">
               <span className="w-1.5 h-1.5 rounded-full bg-slate-500" />
-              <span>CRM • ERP • Enterprise Pre-sales • Scaled Systems</span>
+              <span>Cloud &amp; Data Center • ERP • Enterprise Pre-sales • Govt/UN Tenders</span>
             </div>
           </div>
 
@@ -268,7 +233,7 @@ export const Experience: React.FC = () => {
               </h3>
 
               <p className="text-base text-slate-100 leading-relaxed font-normal">
-                Transitioning execution directly to raw operations. Solving the physical-to-digital disconnect by deploying active WIP automation, custom barcode tracking, and deep RFID integration.
+                Transitioning execution directly to raw operations. Solving the physical-to-digital disconnect by deploying active WIP automation, custom barcode tracking, production line tracking, and deep RFID integration.
               </p>
             </div>
 
@@ -284,22 +249,22 @@ export const Experience: React.FC = () => {
           <div>
             <div className="font-mono text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1 flex items-center gap-2">
               <Sparkles className="w-3.5 h-3.5 text-slate-300" />
-              <span>CAREER TRAJECTORY // 8 MILESTONES</span>
+              <span>CAREER TRAJECTORY // 6 LEADERSHIP MILESTONES</span>
             </div>
             <h3 className="font-heading text-2xl font-bold tracking-tight text-white">
               Chronological Track Record
             </h3>
           </div>
           <div className="font-mono text-xs text-[#94A3B8] hidden sm:block">
-            2009 (Genesis) ➔ 2026+ (Active Leadership)
+            Current (Active Leadership) ➔ 2011 (Foundation)
           </div>
         </div>
 
-        {/* --- MAIN INTERACTIVE SHOWCASE: LEFT CARD + RIGHT WAVE --- */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {/* --- MAIN INTERACTIVE SHOWCASE: LEFT DETAIL CARD + RIGHT STRAIGHT VERTICAL TIMELINE --- */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* LEFT COLUMN: FEATURED DETAIL CARD */}
-          <div className="lg:col-span-7">
-            <div className="relative rounded-3xl border border-slate-800 bg-[#131B2E] shadow-2xl p-7 sm:p-9 flex flex-col justify-between min-h-[540px] overflow-hidden">
+          <div className="lg:col-span-7 flex">
+            <div className="relative w-full rounded-3xl border border-slate-800 bg-[#131B2E] shadow-2xl p-7 sm:p-9 flex flex-col justify-between min-h-[540px] overflow-hidden">
               {/* Subtle Ambient Radial Glow */}
               <div
                 className="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-slate-700/20 blur-3xl pointer-events-none"
@@ -389,7 +354,7 @@ export const Experience: React.FC = () => {
                     </div>
 
                     <div className="font-mono text-xs text-slate-400">
-                      MILESTONE // {activeMilestone.num} OF 08
+                      MILESTONE // {activeMilestone.num} OF 06
                     </div>
                   </div>
                 </motion.div>
@@ -397,97 +362,79 @@ export const Experience: React.FC = () => {
             </div>
           </div>
 
-          {/* RIGHT COLUMN: EXECUTIVE CAREER WAVE (ALIGNED DESIGNATIONS) */}
-          <div className="lg:col-span-5 relative rounded-3xl border border-slate-800 bg-[#131B2E] p-4 sm:p-5 min-h-[540px] flex flex-col justify-between overflow-hidden shadow-2xl">
-            {/* Background SVG Wave Curve passing through the 76px wave rail */}
-            <svg
-              className="absolute left-4 sm:left-5 top-0 w-20 h-full pointer-events-none"
-              preserveAspectRatio="none"
-              viewBox="0 0 80 540"
-            >
-              <defs>
-                <linearGradient id="verticalWaveGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#334155" />
-                  <stop offset="50%" stopColor="#64748B" />
-                  <stop offset="100%" stopColor="#CBD5E1" />
-                </linearGradient>
-              </defs>
-              {/* Smooth alternating sine-wave path snaking through circles */}
-              <path
-                d="M 24,34 C 24,67 56,67 56,101 C 56,135 24,135 24,168 C 24,202 56,202 56,235 C 56,269 24,269 24,302 C 24,336 56,336 56,369 C 56,403 24,403 24,436 C 24,470 56,470 56,503"
-                fill="none"
-                stroke="url(#verticalWaveGradient)"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-              />
-            </svg>
+          {/* RIGHT COLUMN: CLEAN STRAIGHT VERTICAL CAREER TIMELINE (01 -> 06) */}
+          <div className="lg:col-span-5 flex">
+            <div className="relative w-full rounded-3xl border border-slate-800 bg-[#131B2E] p-5 sm:p-6 flex flex-col justify-between shadow-2xl overflow-hidden">
+              <div className="relative flex flex-col justify-between h-full gap-1.5">
+                {/* Clean Straight Vertical Spine Line Connecting Badges 01 -> 06 */}
+                <div
+                  className="absolute left-[29px] top-8 bottom-8 w-[2px] bg-gradient-to-b from-white/75 via-slate-600/80 to-slate-800 pointer-events-none"
+                  aria-hidden="true"
+                />
 
-            {/* 8 Interactive Milestone Rows: Consistent Text Alignment & Clean Designations */}
-            <div className="relative z-10 flex flex-col justify-between h-full space-y-1">
-              {milestones.map((m, idx) => {
-                const isActive = m.id === activeMilestone.id;
-                // Alternating node circle placement on the wave track: even at x=24, odd at x=56
-                const isAlternate = idx % 2 === 1;
+                {MILESTONES.map((m) => {
+                  const isActive = m.id === activeMilestone.id;
 
-                return (
-                  <div
-                    key={m.id}
-                    onMouseEnter={() => setSelectedId(m.id)}
-                    onClick={() => setSelectedId(m.id)}
-                    className={`relative flex items-center py-2 px-2.5 rounded-xl cursor-pointer group transition-all duration-150 ${
-                      isActive
-                        ? 'bg-[#1E293B]/90 border border-slate-700/80 shadow-md'
-                        : 'hover:bg-slate-800/40 border border-transparent'
-                    }`}
-                  >
-                    {/* Fixed-width Wave Chamber (80px): houses the alternating node circle */}
-                    <div className="w-20 shrink-0 relative flex items-center">
-                      <div
-                        className={`relative flex items-center justify-center shrink-0 transition-all duration-200 ${
-                          isAlternate ? 'ml-[38px]' : 'ml-[6px]'
-                        }`}
-                      >
-                        {/* Active Outer Pulse Ring */}
+                  return (
+                    <button
+                      type="button"
+                      key={m.id}
+                      onMouseEnter={() => setSelectedId(m.id)}
+                      onClick={() => setSelectedId(m.id)}
+                      className={`relative z-10 w-full text-left flex items-center gap-4 px-3 py-3.5 rounded-2xl cursor-pointer group transition-all duration-150 ${
+                        isActive
+                          ? 'bg-[#1E293B]/95 border border-slate-600/80 shadow-md'
+                          : 'hover:bg-slate-800/45 border border-transparent'
+                      }`}
+                    >
+                      {/* Numbered Circle Badge Aligned Strictly on Straight Vertical Line */}
+                      <div className="relative flex items-center justify-center shrink-0">
                         {isActive && (
                           <div className="absolute -inset-1.5 rounded-full bg-white/20 animate-pulse pointer-events-none" />
                         )}
-
-                        {/* Numbered Bubble */}
                         <div
                           className={`w-9 h-9 rounded-full flex items-center justify-center font-mono text-xs font-bold transition-all duration-200 ${
                             isActive
-                              ? 'bg-white text-slate-950 border-2 border-white shadow-lg scale-110'
+                              ? 'bg-white text-slate-950 border-2 border-white shadow-lg scale-105'
                               : 'bg-[#0F172A] text-slate-400 border border-slate-700 group-hover:border-slate-500 group-hover:text-white'
                           }`}
                         >
                           {m.num}
                         </div>
                       </div>
-                    </div>
 
-                    {/* Perfectly Aligned Clean Designation (No Clipping / Ellipses) */}
-                    <div className="min-w-0 flex-1 pl-1 pr-2 flex items-center justify-between">
-                      <div
-                        className={`font-heading text-sm sm:text-[15px] font-semibold leading-snug transition-colors ${
-                          isActive
-                            ? 'text-white font-bold'
-                            : 'text-slate-300 group-hover:text-white'
-                        }`}
-                      >
-                        {m.designation}
+                      {/* Role Title + Balanced Muted Subtitle */}
+                      <div className="min-w-0 flex-1">
+                        <div
+                          className={`font-heading text-sm sm:text-[15px] leading-snug transition-colors ${
+                            isActive
+                              ? 'text-white font-bold'
+                              : 'text-slate-200 font-semibold group-hover:text-white'
+                          }`}
+                        >
+                          {m.designation}
+                        </div>
+                        <div
+                          className={`text-xs leading-snug mt-0.5 transition-colors ${
+                            isActive ? 'text-slate-300' : 'text-slate-400 group-hover:text-slate-300'
+                          }`}
+                        >
+                          {m.subtitle}
+                        </div>
                       </div>
 
+                      {/* Active Chevron */}
                       <ChevronRight
                         className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
                           isActive
-                            ? 'text-emerald-400 translate-x-1 opacity-100'
+                            ? 'text-emerald-400 translate-x-0.5 opacity-100'
                             : 'opacity-0 group-hover:opacity-60 text-slate-400'
                         }`}
                       />
-                    </div>
-                  </div>
-                );
-              })}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
