@@ -1593,7 +1593,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
         "issuer": "Project Management Institute (PMI)",
         "title": "Project Management Professional (PMP)®",
         "year": "2021",
-        "credentialUrl": "/certifications/PMP%20Zain%20M.%20Abid.jpeg",
+        "credentialUrl": "/certifications/PMP-Zain%20Mashhood%20Abid.pdf",
         "issuerLogo": "/logos/pmi.png"
     },
     {

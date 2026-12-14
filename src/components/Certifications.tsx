@@ -27,7 +27,7 @@ const FLAGSHIP_CREDENTIALS = [
   {
     title: 'PMP®',
     subtitle: 'Project Management Institute',
-    href: '/certifications/PMP%20Zain%20M.%20Abid.jpeg'
+    href: '/certifications/PMP-Zain%20Mashhood%20Abid.pdf'
   },
   {
     title: 'Certified ScrumMaster (CSM®)',
