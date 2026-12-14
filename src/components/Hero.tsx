@@ -247,7 +247,7 @@ export const Hero: React.FC = () => {
                 </div>
 
                 {/* Clean Editorial Caption */}
-                <div className="p-3 sm:p-3.5 rounded-b-xl border-t border-[#E2E8F0] bg-white">
+                <div className="px-3 pt-3 pb-0.5 sm:px-3.5 sm:pt-3.5 sm:pb-0.5 rounded-b-xl border-t border-[#E2E8F0] bg-white">
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <div className="font-heading font-semibold text-sm sm:text-base text-[#1A1A1A]">
@@ -273,7 +273,7 @@ export const Hero: React.FC = () => {
                     href={vCard.vcfFile}
                     download="Zain-M-Abid.vcf"
                     title="Scan with your phone camera or click to download vCard contact"
-                    className="mt-2.5 pt-2.5 border-t border-[#E2E8F0] flex items-center gap-3.5 group/qr rounded-xl hover:bg-[#FBFBFA] transition-colors p-1.5 -mx-1.5"
+                    className="mt-3 pt-3 pb-0.5 px-1.5 -mx-1.5 border-t border-[#E2E8F0] flex items-center gap-3.5 group/qr rounded-xl hover:bg-[#FBFBFA] transition-colors"
                   >
                     <div className="w-[82px] h-[82px] sm:w-[88px] sm:h-[88px] shrink-0 rounded-xl bg-white border border-[#E2E8F0] group-hover/qr:border-[#0F766E]/50 p-1 shadow-2xs flex items-center justify-center transition-colors">
                       <img
