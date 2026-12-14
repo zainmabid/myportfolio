@@ -1,19 +1,37 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { ThemeProvider } from '@/components/ThemeContext';
 import { BackgroundEffects } from '@/components/BackgroundEffects';
 import { Navbar } from '@/components/Navbar';
 import { Hero } from '@/components/Hero';
 import { Brands } from '@/components/Brands';
+import { Advisory } from '@/components/Advisory';
 import { Projects } from '@/components/Projects';
 import { PhilosophyCallout } from '@/components/PhilosophyCallout';
 import { Industries } from '@/components/Industries';
 import { Experience } from '@/components/Experience';
 import { Skills } from '@/components/Skills';
-import { Certifications } from '@/components/Certifications';
-import { GoogleBadges } from '@/components/GoogleBadges';
 import { Education } from '@/components/Education';
-import { Advisory } from '@/components/Advisory';
 import { Contact } from '@/components/Contact';
+
+const Certifications = lazy(() =>
+  import('@/components/Certifications').then((m) => ({ default: m.Certifications }))
+);
+const GoogleBadges = lazy(() =>
+  import('@/components/GoogleBadges').then((m) => ({ default: m.GoogleBadges }))
+);
+
+const SectionFallback: React.FC<{ id: string; theme: 'light' | 'dark' }> = ({ id, theme }) => (
+  <section
+    id={id}
+    data-section-theme={theme}
+    className={`min-h-[420px] ${
+      theme === 'dark'
+        ? 'bg-[#0B1220] border-b border-slate-800'
+        : 'bg-[#FBFBFA] border-b border-[#E2E8F0]'
+    }`}
+    aria-busy="true"
+  />
+);
 
 export const App: React.FC = () => {
   return (
@@ -30,8 +48,12 @@ export const App: React.FC = () => {
           <Industries />
           <Experience />
           <Skills />
-          <Certifications />
-          <GoogleBadges />
+          <Suspense fallback={<SectionFallback id="credentials" theme="light" />}>
+            <Certifications />
+          </Suspense>
+          <Suspense fallback={<SectionFallback id="badges" theme="dark" />}>
+            <GoogleBadges />
+          </Suspense>
           <Education />
         </main>
         <Contact />

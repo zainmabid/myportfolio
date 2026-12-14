@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
-import { PORTFOLIO_DATA, BadgeGroup, VerifiedBadge } from '@/data/content';
+import { BadgeGroup, VerifiedBadge } from '@/data/content';
+import { BADGES_DATA } from '@/data/badges';
 
 export interface DossierBadgeItem {
   id: string;
@@ -44,7 +45,7 @@ const BadgeTile: React.FC<BadgeTileProps> = ({ badge }) => (
 );
 
 export const GoogleBadges: React.FC = () => {
-  const { badges } = PORTFOLIO_DATA;
+  const badges = BADGES_DATA;
   const [selectedGroup, setSelectedGroup] = useState<BadgeGroup>('All');
   const [showAll, setShowAll] = useState(false);
 

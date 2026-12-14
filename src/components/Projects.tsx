@@ -1,7 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { Cpu, Shield, Server, FileCheck, ArrowUpRight, Briefcase } from 'lucide-react';
 import { PORTFOLIO_DATA, PillarItem, Project } from '@/data/content';
-import { ProjectModal } from './ProjectModal';
+
+const ProjectModal = lazy(() =>
+  import('./ProjectModal').then((m) => ({ default: m.ProjectModal }))
+);
 
 export const Projects: React.FC = () => {
   const { pillars, projects } = PORTFOLIO_DATA;
@@ -220,11 +223,15 @@ export const Projects: React.FC = () => {
         </div>
       </div>
 
-      {/* Reused ProjectModal for Full Case Study Inspection */}
-      <ProjectModal
-        project={activeProject}
-        onClose={() => setActiveProject(null)}
-      />
+      {/* Lazy-Loaded ProjectModal (Only fetched when a case study is clicked) */}
+      {activeProject && (
+        <Suspense fallback={null}>
+          <ProjectModal
+            project={activeProject}
+            onClose={() => setActiveProject(null)}
+          />
+        </Suspense>
+      )}
     </section>
   );
 };

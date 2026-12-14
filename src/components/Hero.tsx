@@ -225,19 +225,22 @@ export const Hero: React.FC = () => {
 
                 {/* High-contrast, Professional Portrait (Black & White by default, Full Color on hover) */}
                 <div className="relative aspect-square max-h-[46vh] w-full overflow-hidden bg-slate-100">
-                  {/* Studio Black & White Portrait (Default) */}
+                  {/* Studio Black & White Portrait (Default LCP Image) */}
                   <img
                     src="/zain-portrait-bw.jpg"
                     alt="Zain M. Abid - Fractional CTO & Enterprise Solutions Architect Portrait"
                     className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-102"
                     loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
                   />
-                  {/* Studio Full Color Portrait (Smoothly reveals on Hover) */}
+                  {/* Studio Full Color Portrait (Lazy-loaded hover reveal) */}
                   <img
                     src="/zain-portrait.jpg"
                     alt="Zain M. Abid - RFID & Enterprise Automation Consultant Color Portrait"
                     className="absolute inset-0 w-full h-full object-cover object-top opacity-0 transition-all duration-700 ease-out group-hover:opacity-100 group-hover:scale-102"
-                    loading="eager"
+                    loading="lazy"
+                    decoding="async"
                   />
                   {/* Soft subtle bottom gradient to blend into card surface */}
                   <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-white to-transparent opacity-80 pointer-events-none" />

@@ -14,7 +14,8 @@ import {
   Layers,
   CheckCircle2
 } from 'lucide-react';
-import { PORTFOLIO_DATA, CertificationGroup, CertificationItem } from '@/data/content';
+import { CertificationGroup, CertificationItem } from '@/data/content';
+import { CERTIFICATIONS_DATA } from '@/data/certifications';
 
 const FILTER_GROUPS: CertificationGroup[] = [
   'All',
@@ -52,7 +53,7 @@ const FLAGSHIP_CREDENTIALS = [
 ];
 
 export const Certifications: React.FC = () => {
-  const { certifications } = PORTFOLIO_DATA;
+  const certifications = CERTIFICATIONS_DATA;
   const [selectedGroup, setSelectedGroup] = useState<CertificationGroup>('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [viewMode, setViewMode] = useState<'grid' | 'inspector'>('grid');
