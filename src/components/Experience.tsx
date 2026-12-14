@@ -4,7 +4,6 @@ import {
   Calendar,
   CheckCircle2,
   MapPin,
-  Sparkles,
   ChevronRight
 } from 'lucide-react';
 
@@ -30,7 +29,7 @@ const MILESTONES: CareerMilestone[] = [
   {
     id: 'zaintegrated-solutions',
     num: '01',
-    phase: '01 — TODAY',
+    phase: '01 — Active Leadership',
     role: 'Founder & Managing Director',
     designation: 'Founder & Managing Director',
     subtitle: 'Zaintegrated Solutions • Enterprise Automation, Auto-ID & Advisory',
@@ -39,8 +38,8 @@ const MILESTONES: CareerMilestone[] = [
     dates: 'Current',
     year: 'Current',
     isCurrent: true,
-    signalTag: 'SIGNAL // ACTIVE LEADERSHIP',
-    signalValue: 'Zero-Loss Traceability & Industry 4.0',
+    signalTag: 'Focus',
+    signalValue: 'Zero-Loss Traceability & Industry 4.0 Advisory',
     summary:
       'Directing enterprise operations consulting, Auto-ID engineering, and software products. Consultant and technical advisor to multiple national and international organizations on physical asset visibility, warehouse automation, and ERP integrations.',
     details: [
@@ -52,7 +51,7 @@ const MILESTONES: CareerMilestone[] = [
   {
     id: 'emergtech',
     num: '02',
-    phase: '02 — INDUSTRY 4.0',
+    phase: '02 — Industry 4.0',
     role: 'COO / CSO & Delivery Lead',
     designation: 'COO / CSO & Delivery Lead',
     subtitle: 'Enterprise Operations, RFID/Barcode Solutions & Industry 4.0',
@@ -60,7 +59,7 @@ const MILESTONES: CareerMilestone[] = [
     city: 'Lahore, Pakistan',
     dates: 'Apr 2025 — Jan 2026',
     year: '2025–26',
-    signalTag: 'SIGNAL // FIELD AUTOMATION',
+    signalTag: 'Focus',
     signalValue: 'Warehouse & Production Line Automation',
     summary:
       'Led enterprise operations alongside pioneering RFID and Barcode tracking solutions and consultancy—marking the strategic transition into Industry 4.0 by bridging prior infrastructure and ERP expertise with physical asset, warehouse, and production line automation.',
@@ -73,7 +72,7 @@ const MILESTONES: CareerMilestone[] = [
   {
     id: 'erp-presales-consultancy',
     num: '03',
-    phase: '03 — ARCHITECTURE',
+    phase: '03 — Enterprise ERP',
     role: 'ERP Pre-Sales & Consultancy',
     designation: 'ERP Pre-Sales & Consultancy',
     subtitle: 'Enterprise Software & Business Process Solutions',
@@ -81,7 +80,7 @@ const MILESTONES: CareerMilestone[] = [
     city: 'Lahore, Pakistan',
     dates: 'May 2024 — May 2025',
     year: '2024–25',
-    signalTag: 'SIGNAL // ERP INTEGRATION',
+    signalTag: 'Focus',
     signalValue: 'Process Gap Analysis & API Integration',
     summary:
       'Delivered end-to-end ERP consultancy, pre-sales architecture, business requirement engineering, and system integration roadmaps for enterprise automation and ERP migration clients.',
@@ -95,7 +94,7 @@ const MILESTONES: CareerMilestone[] = [
   {
     id: 'nexus',
     num: '04',
-    phase: '04 — INFRASTRUCTURE & TENDERS',
+    phase: '04 — Infrastructure & Tenders',
     role: 'Technical Sales & Solutions Manager',
     designation: 'Technical Sales & Solutions Manager',
     subtitle: 'Cloud Hosting, Data Center Infrastructure & Govt/UN Tenders',
@@ -103,7 +102,7 @@ const MILESTONES: CareerMilestone[] = [
     city: 'Islamabad, Pakistan',
     dates: 'Nov 2019 — Oct 2023',
     year: '2019–23',
-    signalTag: 'SIGNAL // ENTERPRISE SCALE',
+    signalTag: 'Focus',
     signalValue: 'Cloud, Data Center & Govt/UN RFPs',
     summary:
       'Led technical sales, solution architecture, and institutional account growth across Cloud Hosting, Data Center services, and Enterprise Server Hardware—spearheading complex Government and United Nations tender/RFP proposals.',
@@ -116,7 +115,7 @@ const MILESTONES: CareerMilestone[] = [
   {
     id: 'eccountax',
     num: '05',
-    phase: '05 — DELIVERY',
+    phase: '05 — Delivery',
     role: 'Project Coordinator & IT Consultant',
     designation: 'Project Coordinator & IT Consultant',
     subtitle: 'IT Infrastructure & Software Delivery',
@@ -124,7 +123,7 @@ const MILESTONES: CareerMilestone[] = [
     city: 'Lahore, Pakistan',
     dates: 'Jun 2017 — Jun 2019',
     year: '2017–19',
-    signalTag: 'SIGNAL // CLIENT DELIVERY',
+    signalTag: 'Focus',
     signalValue: 'Milestone Governance & IT Roadmaps',
     summary:
       'Coordinated project timelines, technical deliverables, and stakeholders; advised clients on IT infrastructure upgrades, cloud migrations, and software delivery workflows.',
@@ -136,7 +135,7 @@ const MILESTONES: CareerMilestone[] = [
   {
     id: 'operations-it-systems',
     num: '06',
-    phase: '06 — FOUNDATION',
+    phase: '06 — Foundation',
     role: 'Operations & IT Systems Lead',
     designation: 'Operations & IT Systems Lead',
     subtitle: 'IT Administration & Systems Management',
@@ -144,7 +143,7 @@ const MILESTONES: CareerMilestone[] = [
     city: 'Islamabad / Lahore, Pakistan',
     dates: 'May 2011 — May 2017',
     year: '2011–17',
-    signalTag: 'SIGNAL // SYSTEMS FOUNDATION',
+    signalTag: 'Focus',
     signalValue: 'IT Administration, SOPs & Operations',
     summary:
       'Formative multi-disciplinary leadership across IT administration, internal network infrastructure, systems management, SOP governance, and operational execution—building grassroots technical and business resilience.',
@@ -157,7 +156,6 @@ const MILESTONES: CareerMilestone[] = [
 ];
 
 export const Experience: React.FC = () => {
-  // Default to 01 — Founder & Managing Director
   const [selectedId, setSelectedId] = useState<string>(MILESTONES[0].id);
 
   const activeMilestone =
@@ -166,138 +164,110 @@ export const Experience: React.FC = () => {
   return (
     <section
       id="experience"
-      data-section-theme="dark"
-      className="py-28 sm:py-36 border-b border-slate-800 bg-[#0F172A] text-white"
+      data-section-theme="light"
+      className="py-24 sm:py-32 border-b border-[#E2E8F0] bg-[#FBFBFA] text-[#1A1A1A]"
     >
       <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 text-left">
-        {/* Section Tag Capsule */}
-        <div className="mb-4">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-800/90 border border-slate-700 font-mono text-[11px] uppercase tracking-wider text-slate-200 shadow-xs">
-            [ EVOLUTION MATRIX // AUTHORITY MAPPING ]
+        {/* Refined Editorial Header */}
+        <div className="max-w-3xl mb-12">
+          <div className="inline-flex items-center gap-2.5 mb-3">
+            <span className="w-5 h-[2px] bg-[#0F766E] rounded-full" aria-hidden="true" />
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0F766E] font-semibold">
+              05 — Career Track Record
+            </span>
+          </div>
+          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.02em] text-[#0F172A] leading-tight">
+            A Decade of Software Strategy. Grounded on the Factory Floor.
+          </h2>
+        </div>
+
+        {/* Two Executive Arc Summary Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
+          <div className="p-7 rounded-2xl border border-[#E2E8F0] bg-white flex flex-col justify-between shadow-xs">
+            <div>
+              <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#E2E8F0]">
+                <span className="font-mono text-[11px] uppercase font-semibold tracking-[0.14em] text-[#475569]">
+                  The Foundation
+                </span>
+                <span className="font-mono text-xs text-[#475569]">2011 — 2024</span>
+              </div>
+              <h3 className="font-heading text-xl font-bold text-[#0F172A] tracking-tight mb-2.5">
+                Enterprise Tech &amp; Software Strategy
+              </h3>
+              <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
+                Over a decade operating across industrial operations, cloud &amp; data center infrastructure, enterprise software, and systems integration—grounded in executive delivery and Govt/UN tenders.
+              </p>
+            </div>
+            <div className="mt-5 pt-4 border-t border-[#E2E8F0] flex items-center gap-2 font-mono text-[11px] text-[#475569]">
+              <span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
+              <span>Cloud &amp; Data Center • ERP • Enterprise Pre-Sales • Govt/UN Tenders</span>
+            </div>
+          </div>
+
+          <div className="p-7 rounded-2xl border border-[#0F766E]/25 bg-[#0F172A] text-white flex flex-col justify-between shadow-md">
+            <div>
+              <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
+                <span className="font-mono text-[11px] uppercase font-semibold tracking-[0.14em] text-[#2DD4BF]">
+                  Current Specialization
+                </span>
+                <span className="font-mono text-xs font-semibold text-slate-200">2024 — PRESENT</span>
+              </div>
+              <h3 className="font-heading text-xl font-bold text-white tracking-tight mb-2.5">
+                Operational Execution &amp; Industry 4.0
+              </h3>
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Bridging enterprise software strategy with physical operations—deploying active WIP automation, barcode tracking, production line tracking, and turnkey RFID integration.
+              </p>
+            </div>
+            <div className="mt-5 pt-4 border-t border-slate-800 flex items-center gap-2 font-mono text-[11px] text-slate-200">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#2DD4BF]" />
+              <span>RFID Infrastructure • WIP Automation • Fractional Leadership</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Chronological Track Record Subheader */}
+        <div className="mb-7 flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#E2E8F0]">
+          <h3 className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-[#0F172A]">
+            Executive Career Progression
+          </h3>
+          <span className="font-mono text-xs text-[#475569]">
+            Current Leadership ➔ 2011 Foundation
           </span>
         </div>
 
-        {/* Heading */}
-        <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.02em] text-white leading-tight max-w-3xl">
-          A Decade of Software Strategy. Grounded on the Factory Floor.
-        </h2>
-
-        {/* Horizontal Line Trace Separator */}
-        <motion.div
-          initial={{ scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          viewport={{ once: true, margin: '-50px' }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="origin-left h-[1px] bg-slate-800 my-12"
-        />
-
-        {/* The Evolution Matrix: Two Asymmetric Flat Crisp Dark Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-          {/* COLUMN A - THE FOUNDATION (2011 - 2024) */}
-          <div className="p-8 rounded-2xl border border-slate-800 bg-[#131B2E] flex flex-col justify-between shadow-md hover:border-slate-700 transition-all duration-200">
-            <div>
-              <div className="flex items-center justify-between pb-3 mb-5 border-b border-slate-800">
-                <span className="font-mono text-xs uppercase font-medium tracking-wider text-[#94A3B8]">
-                  [ THE FOUNDATION ]
-                </span>
-                <span className="font-mono text-xs text-[#94A3B8]">2011 — 2024</span>
-              </div>
-
-              <h3 className="font-heading text-xl font-bold text-white tracking-[-0.02em] mb-3">
-                Enterprise Tech &amp; Software Strategy
-              </h3>
-
-              <p className="text-base text-[#94A3B8] leading-relaxed font-normal">
-                Over a decade operating across industrial operations, cloud &amp; data center infrastructure, enterprise software, and systems integration. Grounded in executive delivery, Govt/UN tenders, and scaled architectures.
-              </p>
-            </div>
-
-            <div className="mt-6 pt-4 border-t border-slate-800 flex items-center gap-2 font-mono text-[11px] text-[#94A3B8]">
-              <span className="w-1.5 h-1.5 rounded-full bg-slate-500" />
-              <span>Cloud &amp; Data Center • ERP • Enterprise Pre-sales • Govt/UN Tenders</span>
-            </div>
-          </div>
-
-          {/* COLUMN B - THE FOCUS (2024 - PRESENT) */}
-          <div className="p-8 rounded-2xl border border-slate-700 bg-[#162035] flex flex-col justify-between shadow-md hover:border-slate-600 transition-all duration-200">
-            <div>
-              <div className="flex items-center justify-between pb-3 mb-5 border-b border-slate-700">
-                <span className="font-mono text-xs uppercase font-semibold tracking-wider text-white">
-                  [ THE FOCUS ]
-                </span>
-                <span className="font-mono text-xs font-semibold text-white">2024 — PRESENT</span>
-              </div>
-
-              <h3 className="font-heading text-xl font-bold text-white tracking-[-0.02em] mb-3">
-                Raw Operational Execution &amp; Industry 4.0
-              </h3>
-
-              <p className="text-base text-slate-100 leading-relaxed font-normal">
-                Transitioning execution directly to raw operations. Solving the physical-to-digital disconnect by deploying active WIP automation, custom barcode tracking, production line tracking, and deep RFID integration.
-              </p>
-            </div>
-
-            <div className="mt-6 pt-4 border-t border-slate-700 flex items-center gap-2 font-mono text-[11px] text-slate-200 font-medium">
-              <span className="w-1.5 h-1.5 rounded-full bg-white" />
-              <span>RFID Infrastructure • WIP Automation • Zero-Loss Traceability</span>
-            </div>
-          </div>
-        </div>
-
-        {/* SECTION HEADER FOR INTERACTIVE TIMELINE */}
-        <div className="mb-8 flex items-center justify-between pb-4 border-b border-slate-800">
-          <div>
-            <div className="font-mono text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1 flex items-center gap-2">
-              <Sparkles className="w-3.5 h-3.5 text-slate-300" />
-              <span>CAREER TRAJECTORY // 6 LEADERSHIP MILESTONES</span>
-            </div>
-            <h3 className="font-heading text-2xl font-bold tracking-tight text-white">
-              Chronological Track Record
-            </h3>
-          </div>
-          <div className="font-mono text-xs text-[#94A3B8] hidden sm:block">
-            Current (Active Leadership) ➔ 2011 (Foundation)
-          </div>
-        </div>
-
-        {/* --- MAIN INTERACTIVE SHOWCASE: LEFT DETAIL CARD + RIGHT STRAIGHT VERTICAL TIMELINE --- */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        {/* Main Interactive Showcase: Left Navy Detail Card + Right Straight Vertical Timeline */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
           {/* LEFT COLUMN: FEATURED DETAIL CARD */}
           <div className="lg:col-span-7 flex">
-            <div className="relative w-full rounded-3xl border border-slate-800 bg-[#131B2E] shadow-2xl p-7 sm:p-9 flex flex-col justify-between min-h-[540px] overflow-hidden">
-              {/* Subtle Ambient Radial Glow */}
-              <div
-                className="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-slate-700/20 blur-3xl pointer-events-none"
-                aria-hidden="true"
-              />
-
+            <div className="relative w-full rounded-2xl border border-slate-800 bg-[#0F172A] text-white shadow-xl p-7 sm:p-9 flex flex-col justify-between min-h-[520px] overflow-hidden">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeMilestone.id}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
+                  exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.2, ease: 'easeOut' }}
                   className="relative z-10 flex flex-col justify-between h-full"
                 >
                   <div>
-                    {/* Top Tag & Location Pill */}
-                    <div className="flex items-center justify-between gap-3 mb-4">
-                      <span className="font-mono text-xs uppercase tracking-widest text-slate-400 font-bold">
+                    {/* Top Phase & Location */}
+                    <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                      <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#2DD4BF] font-semibold">
                         {activeMilestone.phase}
                       </span>
-                      <span className="font-mono text-[11px] text-slate-400 flex items-center gap-1.5 bg-[#0B1120] px-3 py-1 rounded-full border border-slate-800">
-                        <MapPin className="w-3 h-3 text-slate-400" />
+                      <span className="font-mono text-[11px] text-slate-300 flex items-center gap-1.5 bg-[#131B2E] px-3 py-1 rounded-full border border-slate-800">
+                        <MapPin className="w-3 h-3 text-[#2DD4BF]" />
                         <span>{activeMilestone.city}</span>
                       </span>
                     </div>
 
-                    {/* Prominent Role Title Heading */}
-                    <h3 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white mb-2 leading-tight">
+                    {/* Role Title */}
+                    <h4 className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-white mb-2 leading-tight">
                       {activeMilestone.role}
-                    </h3>
+                    </h4>
 
-                    {/* Company & Period Badge Row */}
+                    {/* Organization & Dates */}
                     <div className="flex flex-wrap items-center gap-2 mb-6">
                       <span className="text-sm sm:text-base font-semibold text-slate-200">
                         {activeMilestone.company}
@@ -308,22 +278,22 @@ export const Experience: React.FC = () => {
                         {activeMilestone.dates}
                       </span>
                       {activeMilestone.isCurrent && (
-                        <span className="font-mono text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                          Active Leadership
+                        <span className="font-mono text-[10px] uppercase font-semibold tracking-wider px-2.5 py-0.5 rounded-full bg-[#2DD4BF]/15 text-[#2DD4BF] border border-[#2DD4BF]/35">
+                          Current Role
                         </span>
                       )}
                     </div>
 
-                    {/* Narrative Summary Callout */}
-                    <div className="p-4 sm:p-5 rounded-xl bg-[#0B1120] border-l-4 border-slate-400 text-sm sm:text-base text-slate-300 leading-relaxed mb-6 font-normal">
+                    {/* Executive Summary Callout */}
+                    <div className="p-4 sm:p-5 rounded-xl bg-[#131B2E] border border-slate-800 border-l-[3px] border-l-[#2DD4BF] text-sm sm:text-base text-slate-200 leading-relaxed mb-6">
                       {activeMilestone.summary}
                     </div>
 
-                    {/* Key Operational Deliverables Checklist */}
-                    {activeMilestone.details && activeMilestone.details.length > 0 && (
+                    {/* Key Deliverables */}
+                    {activeMilestone.details.length > 0 && (
                       <div>
-                        <div className="font-mono text-[10px] uppercase tracking-widest text-[#94A3B8] mb-3 font-semibold">
-                          KEY OPERATIONAL DELIVERABLES
+                        <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400 mb-3 font-semibold">
+                          Key Responsibilities &amp; Deliverables
                         </div>
                         <ul className="space-y-2.5">
                           {activeMilestone.details.map((detail, idx) => (
@@ -331,7 +301,7 @@ export const Experience: React.FC = () => {
                               key={idx}
                               className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200 leading-relaxed"
                             >
-                              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                              <CheckCircle2 className="w-4 h-4 text-[#2DD4BF] shrink-0 mt-0.5" />
                               <span>{detail}</span>
                             </li>
                           ))}
@@ -340,21 +310,21 @@ export const Experience: React.FC = () => {
                     )}
                   </div>
 
-                  {/* Bottom Signal Badge Container */}
+                  {/* Footer Focus Capsule */}
                   <div className="mt-8 pt-5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4">
-                    <div className="inline-flex items-center gap-3 px-4 py-2.5 rounded-xl bg-[#0B1120] border border-slate-800 shadow-inner">
+                    <div className="inline-flex items-center gap-3 px-4 py-2 rounded-xl bg-[#131B2E] border border-slate-800">
                       <div>
-                        <div className="font-mono text-[9px] uppercase tracking-widest text-slate-400 font-bold">
+                        <div className="font-mono text-[9px] uppercase tracking-widest text-[#2DD4BF] font-semibold">
                           {activeMilestone.signalTag}
                         </div>
-                        <div className="text-xs sm:text-sm font-bold text-white tracking-tight mt-0.5">
+                        <div className="text-xs sm:text-sm font-semibold text-white mt-0.5">
                           {activeMilestone.signalValue}
                         </div>
                       </div>
                     </div>
 
                     <div className="font-mono text-xs text-slate-400">
-                      MILESTONE // {activeMilestone.num} OF 06
+                      Role {activeMilestone.num} of 06
                     </div>
                   </div>
                 </motion.div>
@@ -362,13 +332,13 @@ export const Experience: React.FC = () => {
             </div>
           </div>
 
-          {/* RIGHT COLUMN: CLEAN STRAIGHT VERTICAL CAREER TIMELINE (01 -> 06) */}
+          {/* RIGHT COLUMN: CLEAN STRAIGHT VERTICAL TIMELINE (01 -> 06) */}
           <div className="lg:col-span-5 flex">
-            <div className="relative w-full rounded-3xl border border-slate-800 bg-[#131B2E] p-5 sm:p-6 flex flex-col justify-between shadow-2xl overflow-hidden">
+            <div className="relative w-full rounded-2xl border border-slate-800 bg-[#0F172A] p-4 sm:p-5 flex flex-col justify-between shadow-xl overflow-hidden">
               <div className="relative flex flex-col justify-between h-full gap-1.5">
-                {/* Clean Straight Vertical Spine Line Connecting Badges 01 -> 06 */}
+                {/* Straight Vertical Spine Line */}
                 <div
-                  className="absolute left-[29px] top-8 bottom-8 w-[2px] bg-gradient-to-b from-white/75 via-slate-600/80 to-slate-800 pointer-events-none"
+                  className="absolute left-[29px] top-8 bottom-8 w-[2px] bg-gradient-to-b from-[#2DD4BF]/80 via-slate-600/70 to-slate-800 pointer-events-none"
                   aria-hidden="true"
                 />
 
@@ -381,29 +351,24 @@ export const Experience: React.FC = () => {
                       key={m.id}
                       onMouseEnter={() => setSelectedId(m.id)}
                       onClick={() => setSelectedId(m.id)}
-                      className={`relative z-10 w-full text-left flex items-center gap-4 px-3 py-3.5 rounded-2xl cursor-pointer group transition-all duration-150 ${
+                      className={`relative z-10 w-full text-left flex items-center gap-4 px-3 py-3.5 rounded-xl cursor-pointer group transition-all duration-150 ${
                         isActive
-                          ? 'bg-[#1E293B]/95 border border-slate-600/80 shadow-md'
-                          : 'hover:bg-slate-800/45 border border-transparent'
+                          ? 'bg-[#131B2E] border border-[#2DD4BF]/45 shadow-md'
+                          : 'hover:bg-[#131B2E]/60 border border-transparent'
                       }`}
                     >
-                      {/* Numbered Circle Badge Aligned Strictly on Straight Vertical Line */}
                       <div className="relative flex items-center justify-center shrink-0">
-                        {isActive && (
-                          <div className="absolute -inset-1.5 rounded-full bg-white/20 animate-pulse pointer-events-none" />
-                        )}
                         <div
                           className={`w-9 h-9 rounded-full flex items-center justify-center font-mono text-xs font-bold transition-all duration-200 ${
                             isActive
-                              ? 'bg-white text-slate-950 border-2 border-white shadow-lg scale-105'
-                              : 'bg-[#0F172A] text-slate-400 border border-slate-700 group-hover:border-slate-500 group-hover:text-white'
+                              ? 'bg-[#2DD4BF] text-[#0B1220] border-2 border-[#2DD4BF] shadow-md'
+                              : 'bg-[#0B1220] text-slate-400 border border-slate-700 group-hover:border-slate-500 group-hover:text-white'
                           }`}
                         >
                           {m.num}
                         </div>
                       </div>
 
-                      {/* Role Title + Balanced Muted Subtitle */}
                       <div className="min-w-0 flex-1">
                         <div
                           className={`font-heading text-sm sm:text-[15px] leading-snug transition-colors ${
@@ -423,11 +388,10 @@ export const Experience: React.FC = () => {
                         </div>
                       </div>
 
-                      {/* Active Chevron */}
                       <ChevronRight
                         className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
                           isActive
-                            ? 'text-emerald-400 translate-x-0.5 opacity-100'
+                            ? 'text-[#2DD4BF] translate-x-0.5 opacity-100'
                             : 'opacity-0 group-hover:opacity-60 text-slate-400'
                         }`}
                       />

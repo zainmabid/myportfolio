@@ -1,7 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { PORTFOLIO_DATA, BadgeGroup, VerifiedBadge } from '@/data/content';
-import { BarcodeDivider } from './Barcode';
 
 export interface DossierBadgeItem {
   id: string;
@@ -19,7 +18,7 @@ const FILTER_GROUPS: BadgeGroup[] = [
   'Internet Society (ISOC)'
 ];
 
-const INITIAL_VISIBLE_COUNT = 16;
+const INITIAL_VISIBLE_COUNT = 12;
 
 interface BadgeTileProps {
   badge: DossierBadgeItem;
@@ -28,17 +27,17 @@ interface BadgeTileProps {
 const BadgeTile: React.FC<BadgeTileProps> = ({ badge }) => (
   <div
     title={badge.label}
-    className="group flex flex-col items-center justify-center text-center px-4 sm:px-6 py-7 sm:py-8 rounded-2xl bg-slate-50/70 border border-slate-200/80 hover:bg-white hover:border-slate-300 hover:-translate-y-1 hover:shadow-md transition-all duration-200"
+    className="group flex flex-col items-center justify-between text-center p-4 sm:p-5 rounded-2xl bg-[#131B2E] border border-slate-800 hover:border-[#2DD4BF]/45 hover:-translate-y-0.5 hover:shadow-xl transition-all duration-200"
   >
-    <div className="h-32 w-32 sm:h-40 sm:w-40 flex items-center justify-center shrink-0">
+    <div className="w-full aspect-square max-h-36 sm:max-h-40 rounded-xl bg-white/95 p-3 flex items-center justify-center shrink-0">
       <img
         src={badge.image}
         alt={`${badge.label} — Zain M. Abid Verified Digital Badge`}
-        className="h-full w-full object-contain drop-shadow-sm transition-transform duration-200 group-hover:scale-105"
+        className="h-full w-full object-contain transition-transform duration-200 group-hover:scale-105"
         loading="lazy"
       />
     </div>
-    <p className="mt-5 w-full text-center text-xs sm:text-sm font-semibold tracking-[-0.01em] text-[#1A1A1A] truncate">
+    <p className="mt-3.5 w-full text-center text-xs sm:text-[13px] font-medium tracking-[-0.01em] text-slate-100 truncate">
       {badge.label}
     </p>
   </div>
@@ -49,7 +48,6 @@ export const GoogleBadges: React.FC = () => {
   const [selectedGroup, setSelectedGroup] = useState<BadgeGroup>('All');
   const [showAll, setShowAll] = useState(false);
 
-  // Modular, array-driven badge list for easy additions
   const badgeItems: DossierBadgeItem[] = useMemo(
     () =>
       badges.map((b) => ({
@@ -74,25 +72,28 @@ export const GoogleBadges: React.FC = () => {
   return (
     <section
       id="badges"
-      data-section-theme="light"
-      className="py-28 sm:py-36 border-b border-[#E2E8F0] bg-[#FBFBFA]"
+      data-section-theme="dark"
+      className="py-24 sm:py-32 border-b border-slate-800 bg-[#0B1220] text-white"
     >
       <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 text-left">
         {/* Section Header */}
         <div className="max-w-2xl mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E2E8F0] font-mono text-[11px] uppercase tracking-wider text-[#1A1A1A] mb-3 shadow-xs">
-            [ 06 // CREDENTIALS &amp; BADGES ({badgeItems.length}) ]
+          <div className="inline-flex items-center gap-2.5 mb-3">
+            <span className="w-5 h-[2px] bg-[#2DD4BF] rounded-full" aria-hidden="true" />
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#2DD4BF] font-semibold">
+              08 — Digital Badges ({badgeItems.length})
+            </span>
           </div>
-          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.02em] text-[#1A1A1A]">
-            Credentials &amp; Digital Badges
+          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.02em] text-white leading-tight">
+            Verified Digital Skill Badges
           </h2>
-          <p className="mt-3 text-base text-[#475569] leading-relaxed">
-            Verified technical badges across cybersecurity, data analytics, cloud architecture, agile delivery, and digital governance.
+          <p className="mt-3 text-base text-slate-300 leading-relaxed">
+            Academy and platform-issued digital learning badges spanning cybersecurity, data analytics, cloud platforms, agile delivery, and internet governance.
           </p>
         </div>
 
-        {/* Minimalist Category Filter Row */}
-        <div className="flex flex-wrap items-center gap-2 mb-10 pb-5 border-b border-[#E2E8F0]">
+        {/* Category Filter Row */}
+        <div className="flex flex-wrap items-center gap-2 mb-10 pb-5 border-b border-slate-800">
           {FILTER_GROUPS.map((group) => {
             const count =
               group === 'All'
@@ -102,6 +103,7 @@ export const GoogleBadges: React.FC = () => {
 
             return (
               <button
+                type="button"
                 key={group}
                 onClick={() => {
                   setSelectedGroup(group);
@@ -109,16 +111,16 @@ export const GoogleBadges: React.FC = () => {
                 }}
                 className={`font-mono text-xs px-3 py-1.5 rounded-lg border transition-all duration-150 flex items-center gap-1.5 cursor-pointer ${
                   isSelected
-                    ? 'bg-[#0F172A] text-white border-[#0F172A] font-semibold shadow-xs'
-                    : 'bg-white text-slate-600 border-[#E2E8F0] hover:border-slate-300 hover:text-[#1A1A1A]'
+                    ? 'bg-[#2DD4BF] text-[#0B1220] border-[#2DD4BF] font-bold'
+                    : 'bg-[#131B2E] text-slate-300 border-slate-800 hover:border-slate-600 hover:text-white'
                 }`}
               >
                 <span>{group}</span>
                 <span
                   className={`text-[10px] px-1.5 py-0.2 rounded-full ${
                     isSelected
-                      ? 'bg-white/20 text-white font-semibold'
-                      : 'bg-slate-100 text-slate-500 font-medium'
+                      ? 'bg-[#0B1220]/15 text-[#0B1220] font-bold'
+                      : 'bg-slate-800 text-slate-400'
                   }`}
                 >
                   {count}
@@ -128,8 +130,8 @@ export const GoogleBadges: React.FC = () => {
           })}
         </div>
 
-        {/* Clean Minimalist 4-Col Desktop / 2-Col Mobile Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* 4-Col Desktop / 2-Col Mobile Grid */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
           {visibleBadges.map((badge) => (
             <BadgeTile key={badge.id} badge={badge} />
           ))}
@@ -139,24 +141,23 @@ export const GoogleBadges: React.FC = () => {
         {hasMore && (
           <div className="mt-10 flex justify-center">
             <button
+              type="button"
               onClick={() => setShowAll((prev) => !prev)}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-[#1A1A1A] font-mono text-xs uppercase tracking-wider font-semibold border border-[#E2E8F0] hover:border-slate-400 transition-all shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#131B2E] hover:bg-slate-800 text-white font-mono text-xs uppercase tracking-wider font-semibold border border-slate-700 hover:border-[#2DD4BF]/50 transition-all cursor-pointer"
             >
               <span>
                 {showAll
                   ? 'Show Less'
-                  : `View All Badges (${filteredBadges.length})`}
+                  : `View All Digital Badges (${filteredBadges.length})`}
               </span>
               {showAll ? (
-                <ChevronUp className="w-3.5 h-3.5" />
+                <ChevronUp className="w-3.5 h-3.5 text-[#2DD4BF]" />
               ) : (
-                <ChevronDown className="w-3.5 h-3.5" />
+                <ChevronDown className="w-3.5 h-3.5 text-[#2DD4BF]" />
               )}
             </button>
           </div>
         )}
-
-        <BarcodeDivider label="SECTION // 06-07" />
       </div>
     </section>
   );

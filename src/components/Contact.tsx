@@ -17,36 +17,53 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <footer id="contact" data-section-theme="light" className="py-28 sm:py-36 bg-[#FBFBFA] text-left border-t border-[#E2E8F0] text-[#1A1A1A]">
+    <footer
+      id="contact"
+      data-section-theme="dark"
+      className="py-24 sm:py-32 bg-[#0B1220] text-left border-t border-slate-800 text-white"
+    >
       <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Bold, Simple, Highly Professional Closure Block - Dark Executive Card */}
-        <div className="p-7 sm:p-10 lg:p-12 rounded-2xl bg-[#0F172A] border border-slate-800 shadow-xl relative overflow-hidden text-left">
+        {/* Executive Closing Engagement Block */}
+        <div className="p-7 sm:p-10 lg:p-12 rounded-2xl bg-[#131B2E] border border-slate-800 shadow-2xl relative overflow-hidden text-left">
+          <div
+            className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#2DD4BF]/70 to-transparent"
+            aria-hidden="true"
+          />
+
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8 lg:gap-10">
-            {/* Left Side: Direct Engagement Messaging & CTAs */}
+            {/* Left Side: Executive Closing Messaging & CTAs */}
             <div className="flex-1 min-w-0">
-              {/* Tag / Capsule */}
-              <div className="mb-4">
-                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-800/90 border border-slate-700 font-mono text-[11px] uppercase tracking-wider text-slate-200 shadow-xs">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-                  [ DIRECT ENGAGEMENT ]
+              <div className="inline-flex items-center gap-2.5 mb-4">
+                <span className="w-5 h-[2px] bg-[#2DD4BF] rounded-full" aria-hidden="true" />
+                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#2DD4BF] font-semibold">
+                  10 — Direct Engagement
                 </span>
               </div>
 
-              {/* Title */}
               <div className="max-w-2xl">
                 <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.02em] text-white leading-tight">
-                  Let's bypass the corporate techno-babble.
+                  Let&apos;s discuss your technology roadmap.
                 </h2>
 
-                {/* Sub-text */}
-                <p className="mt-4 text-base sm:text-[17px] text-[#94A3B8] leading-relaxed font-normal max-w-xl">
-                  If your factory floor tracking isn’t updating your ERP, or you need an un-biased vendor evaluation for your hardware—let's discuss your roadmap.
+                <p className="mt-4 text-base sm:text-[17px] text-slate-300 leading-relaxed font-normal max-w-xl">
+                  Available for Fractional CTO advisory, technology audits, enterprise software &amp; systems integration, business transformation, and Industry 4.0 / RFID initiatives.
                 </p>
               </div>
 
-              {/* CTA Buttons in a clean responsive row */}
+              {/* Action Buttons */}
               <div className="mt-7 flex flex-wrap items-center gap-3">
-                {/* Button: Connect on LinkedIn - High Contrast White Button */}
+                <motion.a
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+                  href={`mailto:${person.email}?subject=${encodeURIComponent('Executive Advisory / Technology Leadership Discussion')}`}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#2DD4BF] hover:bg-[#5EEAD4] text-[#0B1220] font-semibold text-xs sm:text-sm transition-all shadow-md shrink-0"
+                >
+                  <Mail className="w-4 h-4" />
+                  <span>{person.email}</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </motion.a>
+
                 <motion.a
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
@@ -54,26 +71,13 @@ export const Contact: React.FC = () => {
                   href={person.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 sm:px-5 py-3 rounded-xl bg-white hover:bg-slate-100 text-[#0F172A] font-semibold text-xs sm:text-sm transition-all shadow-md shrink-0"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-slate-100 text-[#0F172A] font-semibold text-xs sm:text-sm transition-all shadow-sm shrink-0"
                 >
                   <LinkedInIcon className="w-4 h-4 text-[#0F172A]" />
                   <span>Connect on LinkedIn</span>
                   <ArrowUpRight className="w-4 h-4 text-[#0F172A]" />
                 </motion.a>
 
-                {/* Button: Schedule an Operational Review */}
-                <motion.a
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-                  href={`mailto:${person.email}?subject=${encodeURIComponent('Operational Review / RFID Evaluation')}`}
-                  className="inline-flex items-center gap-2 px-4 sm:px-5 py-3 rounded-xl bg-[#1E293B] hover:bg-slate-800 text-white border border-slate-700 font-semibold text-xs sm:text-sm transition-colors shadow-xs shrink-0"
-                >
-                  <Mail className="w-4 h-4 text-white" />
-                  <span>Schedule an Operational Review</span>
-                </motion.a>
-
-                {/* WhatsApp direct button */}
                 <motion.a
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
@@ -81,9 +85,9 @@ export const Contact: React.FC = () => {
                   href="https://wa.me/923205270594"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 sm:px-5 py-3 rounded-xl bg-[#1E293B] hover:bg-slate-800 text-white border border-slate-700 font-semibold text-xs sm:text-sm transition-colors shadow-xs shrink-0"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0B1220] hover:bg-slate-900 text-white border border-slate-700 font-semibold text-xs sm:text-sm transition-colors shrink-0"
                 >
-                  <Phone className="w-4 h-4 text-emerald-400" />
+                  <Phone className="w-4 h-4 text-[#2DD4BF]" />
                   <span>WhatsApp Direct</span>
                 </motion.a>
               </div>
@@ -95,7 +99,7 @@ export const Contact: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
               title="Leave a Google Review"
-              className="group lg:w-[230px] shrink-0 rounded-2xl bg-[#131B2E] border border-slate-700/80 hover:border-slate-500 p-5 flex flex-col items-center text-center transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl cursor-pointer"
+              className="group lg:w-[230px] shrink-0 rounded-2xl bg-[#0B1220] border border-slate-800 hover:border-[#2DD4BF]/50 p-5 flex flex-col items-center text-center transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl cursor-pointer"
             >
               <div className="bg-white p-2.5 rounded-xl shadow-md mb-3.5 transition-transform duration-200 group-hover:scale-103">
                 <img
@@ -114,7 +118,7 @@ export const Contact: React.FC = () => {
                 Scan to leave a brief Google review. Your feedback is deeply appreciated.
               </p>
 
-              <span className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-emerald-400 group-hover:text-emerald-300 font-semibold transition-colors">
+              <span className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-[#2DD4BF] group-hover:text-white font-semibold transition-colors">
                 <span>Leave a Review</span>
                 <ArrowUpRight className="w-3 h-3" />
               </span>
@@ -123,41 +127,41 @@ export const Contact: React.FC = () => {
         </div>
 
         {/* Confidentiality Footer Disclaimer */}
-        <div className="mt-10 p-5 rounded-2xl bg-white border border-[#E2E8F0] shadow-xs flex items-start gap-3.5 text-left">
-          <div className="p-2 rounded-xl bg-[#F4F4F0] border border-[#E2E8F0] text-[#1A1A1A] shrink-0 mt-0.5">
-            <ShieldCheck className="w-4 h-4 text-slate-700" />
+        <div className="mt-8 p-5 rounded-2xl bg-[#131B2E]/70 border border-slate-800 flex items-start gap-3.5 text-left">
+          <div className="p-2 rounded-xl bg-[#0B1220] border border-slate-800 text-[#2DD4BF] shrink-0 mt-0.5">
+            <ShieldCheck className="w-4 h-4" />
           </div>
-          <div className="text-xs leading-relaxed text-[#475569]">
-            <span className="font-mono text-[11px] uppercase tracking-wider font-bold text-[#1A1A1A] block sm:inline sm:mr-2">
+          <div className="text-xs leading-relaxed text-slate-300">
+            <span className="font-mono text-[11px] uppercase tracking-wider font-semibold text-white block sm:inline sm:mr-2">
               Engagement Compliance Note:
             </span>
             <span>
-              To uphold strict non-disclosure agreements (NDAs) and national security compliance, specific project architectures, entity titles, and internal tech frameworks for strategic defense and certain state institutions are completely anonymized.
+              To uphold strict non-disclosure agreements (NDAs) and institutional security compliance, specific project architectures, entity titles, and internal tech frameworks for strategic defense and certain state institutions remain anonymized.
             </span>
           </div>
         </div>
 
         {/* Minimal Editorial Footer Strip */}
-        <div className="mt-16 pt-8 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-[#475569]">
+        <div className="mt-14 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-slate-400">
           <div className="flex items-center gap-3">
             <img
               src="/logos/zma.png"
               alt="Zain M. Abid - ZMA Logo"
-              className="h-6 w-auto object-contain bg-white rounded p-0.5 border border-[#E2E8F0] shadow-xs"
+              className="h-6 w-auto object-contain bg-white rounded p-0.5 border border-slate-700"
             />
             <div>
-              <span className="font-heading font-semibold text-[#1A1A1A]">{person.name}</span>
-              <span className="mx-2">•</span>
-              <span>Founder &amp; MD, Zaintegrated Solutions</span>
+              <span className="font-heading font-semibold text-white">{person.name}</span>
+              <span className="mx-2 text-slate-600">•</span>
+              <span>Founder &amp; Managing Director, Zaintegrated Solutions</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-6">
-            <span>© {new Date().getFullYear()} {person.name}. All rights reserved.</span>
+          <div className="flex items-center gap-5 font-mono text-[11px]">
+            <span>© {new Date().getFullYear()} {person.name}</span>
             <button
+              type="button"
               onClick={scrollToTop}
-              className="inline-flex items-center gap-1 text-[#475569] hover:text-[#1A1A1A] transition-colors cursor-pointer"
-              aria-label="Back to top"
+              className="inline-flex items-center gap-1 text-slate-300 hover:text-[#2DD4BF] transition-colors cursor-pointer"
             >
               <span>Back to Top</span>
               <ArrowUp className="w-3.5 h-3.5" />

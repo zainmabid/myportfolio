@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
+import {
   Shield,
   Landmark,
   GraduationCap,
@@ -17,7 +17,6 @@ import {
   CheckCircle2
 } from 'lucide-react';
 import { PORTFOLIO_DATA, ImpactVertical, SubSectorItem } from '@/data/content';
-import { BarcodeDivider } from './Barcode';
 
 const PARENT_ICON_MAP = {
   Shield,
@@ -36,39 +35,166 @@ const MICRO_ICON_MAP = {
   Warehouse
 };
 
+const SECTOR_EXPOSURE_TAGS = [
+  'Smart Manufacturing & Industry 4.0',
+  'Manufacturing & Industrial Operations',
+  'Enterprise Technology & Software',
+  'Retail & Distribution',
+  'Education & Institutional Environments',
+  'Healthcare & Specialized Operations'
+];
+
 export const Industries: React.FC = () => {
   const { impactVerticals } = PORTFOLIO_DATA;
-  // Position 1 (gov-tax) selected by default so right panel is active
-  const [selectedId, setSelectedId] = useState<string>('gov-tax');
 
-  const selectedVertical = impactVerticals.find((v) => v.id === selectedId) || impactVerticals[0];
+  // Order Industry 4.0 / Manufacturing & Logistics first for prominence while preserving all 4 verticals
+  const orderedVerticals = [
+    ...impactVerticals.filter((v) => v.id === 'manufacturing-logistics'),
+    ...impactVerticals.filter((v) => v.id !== 'manufacturing-logistics')
+  ];
 
-  const handleCardClick = (vertical: ImpactVertical) => {
-    // If not expandable, still set selected to show confidentiality note on right panel
-    setSelectedId(vertical.id);
+  const [selectedId, setSelectedId] = useState<string>(
+    orderedVerticals[0]?.id || 'manufacturing-logistics'
+  );
+
+  const selectedVertical =
+    orderedVerticals.find((v) => v.id === selectedId) || orderedVerticals[0];
+
+  const renderDetailPanel = (vertical: ImpactVertical) => {
+    const isClassified = vertical.id === 'strategic-defense' || !vertical.canExpand;
+
+    if (isClassified) {
+      return (
+        <div className="p-7 sm:p-9 rounded-2xl bg-[#131B2E] border border-slate-800 shadow-xl text-left">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0B1220] border border-slate-700 font-mono text-[10px] uppercase tracking-wider text-slate-300 font-semibold mb-4">
+            <Lock className="w-3 h-3 text-[#2DD4BF]" />
+            <span>Confidentiality &amp; NDA Scope</span>
+          </div>
+
+          <h3 className="font-heading text-2xl font-bold text-white tracking-tight">
+            {vertical.title}
+          </h3>
+          <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+            {vertical.description}
+          </p>
+
+          <div className="mt-6 p-5 rounded-xl bg-[#0B1220] border border-slate-800 border-l-[3px] border-l-[#2DD4BF]">
+            <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#2DD4BF] font-semibold mb-2">
+              <ShieldCheck className="w-4 h-4" />
+              <span>Compliance Notice</span>
+            </div>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Due to strict non-disclosure agreements and institutional security protocols, project architectures, entity names, and internal deployment frameworks in this vertical remain anonymized.
+            </p>
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <div className="p-7 sm:p-9 rounded-2xl bg-[#131B2E] border border-slate-800 shadow-xl text-left">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-slate-800">
+          <div>
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#2DD4BF] font-semibold block mb-1">
+              {vertical.tag.replace('//', '•')}
+            </span>
+            <h3 className="font-heading text-2xl font-bold text-white tracking-tight">
+              {vertical.title}
+            </h3>
+          </div>
+          <span className="font-mono text-[11px] text-slate-400">
+            {vertical.subSectors?.length || 0} Focus Areas
+          </span>
+        </div>
+
+        <p className="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+          {vertical.description}
+        </p>
+
+        <div className="space-y-4">
+          {vertical.subSectors?.map((sub: SubSectorItem) => {
+            const SubIcon = MICRO_ICON_MAP[sub.iconName] || Building2;
+            return (
+              <div
+                key={sub.id}
+                className="p-5 rounded-xl bg-[#0B1220] border border-slate-800 hover:border-slate-700 transition-colors"
+              >
+                <div className="flex items-start justify-between gap-3 mb-2">
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-lg bg-[#131B2E] border border-slate-700/80 flex items-center justify-center text-[#2DD4BF] shrink-0">
+                      <SubIcon className="w-4 h-4" />
+                    </div>
+                    <h4 className="font-heading text-base font-bold text-white">
+                      {sub.title}
+                    </h4>
+                  </div>
+
+                  <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#131B2E] border border-slate-700 text-[#2DD4BF] font-semibold shrink-0">
+                    <CheckCircle2 className="w-3 h-3" />
+                    <span>{sub.statusTag}</span>
+                  </span>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed pl-12">
+                  {sub.description}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    );
   };
 
   return (
-    <section id="industries" data-section-theme="light" className="py-28 sm:py-36 border-b border-[#E2E8F0] bg-[#FBFBFA]">
+    <section
+      id="industries"
+      data-section-theme="dark"
+      className="py-24 sm:py-32 border-b border-slate-800 bg-[#0B1220] text-white"
+    >
       <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 text-left">
-        {/* Section Heading */}
-        <div className="max-w-2xl mb-14">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E2E8F0] font-mono text-[11px] uppercase tracking-wider text-[#1A1A1A] mb-3 shadow-xs">
-            [ 03 // SECTORS &amp; VERTICALS ]
-          </span>
-          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.02em] text-[#1A1A1A]">
-            Industries
+        {/* Section Header */}
+        <div className="max-w-3xl mb-10">
+          <div className="inline-flex items-center gap-2.5 mb-3">
+            <span className="w-5 h-[2px] bg-[#2DD4BF] rounded-full" aria-hidden="true" />
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#2DD4BF] font-semibold">
+              04 — Industries &amp; Sectors
+            </span>
+          </div>
+          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.02em] text-white leading-tight">
+            Industry Exposure &amp; Sector Capabilities
           </h2>
-          <p className="mt-3 text-base text-[#475569] leading-relaxed">
-            Operational traceability, asset visibility, and Auto-ID implementations tailored to specific vertical constraints.
+          <p className="mt-3 text-base text-slate-300 leading-relaxed">
+            Enterprise software, systems integration, and Industry 4.0 operational automation adapted to the compliance and workflow realities of each sector.
           </p>
         </div>
 
-        {/* Master-Detail Split Grid (Left: 4 Parent Cards, Right: Expanded Sub-Sectors Panel) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column (5 cols on desktop): 4 Parent Cards Stacked */}
-          <div className="lg:col-span-5 flex flex-col space-y-4">
-            {impactVerticals.map((vertical: ImpactVertical) => {
+        {/* Factual Sector Exposure Breadth Strip */}
+        <div className="flex flex-wrap gap-2 mb-12 pb-6 border-b border-slate-800">
+          {SECTOR_EXPOSURE_TAGS.map((tag, idx) => (
+            <span
+              key={tag}
+              className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full font-mono text-[11px] tracking-wide border ${
+                idx === 0
+                  ? 'bg-[#0F766E]/20 border-[#2DD4BF]/40 text-[#2DD4BF] font-semibold'
+                  : 'bg-[#131B2E] border-slate-800 text-slate-300'
+              }`}
+            >
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${
+                  idx === 0 ? 'bg-[#2DD4BF]' : 'bg-slate-500'
+                }`}
+                aria-hidden="true"
+              />
+              <span>{tag}</span>
+            </span>
+          ))}
+        </div>
+
+        {/* Master-Detail Split Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+          {/* Left Column: 4 Verticals */}
+          <div className="lg:col-span-5 flex flex-col space-y-3.5">
+            {orderedVerticals.map((vertical: ImpactVertical) => {
               const ParentIcon = PARENT_ICON_MAP[vertical.iconName] || Shield;
               const isSelected = selectedId === vertical.id;
               const isClassified = vertical.id === 'strategic-defense' || !vertical.canExpand;
@@ -76,67 +202,54 @@ export const Industries: React.FC = () => {
 
               return (
                 <div key={vertical.id} className="flex flex-col">
-                  {/* Left Card */}
-                  <div
-                    onClick={() => handleCardClick(vertical)}
-                    className={`relative rounded-2xl p-6 sm:p-7 border transition-all duration-200 text-left select-none ${
-                      isClassified ? 'cursor-pointer' : 'cursor-pointer'
-                    } ${
+                  <button
+                    type="button"
+                    onClick={() => setSelectedId(vertical.id)}
+                    className={`relative w-full rounded-2xl p-5 sm:p-6 border transition-all duration-200 text-left cursor-pointer ${
                       isSelected
-                        ? 'bg-white border-slate-900 shadow-md opacity-100 ring-1 ring-slate-900'
-                        : 'bg-white/80 border-[#E2E8F0] opacity-60 hover:opacity-100 hover:border-slate-300 shadow-xs'
+                        ? 'bg-[#131B2E] border-[#2DD4BF]/60 shadow-lg ring-1 ring-[#2DD4BF]/20'
+                        : 'bg-[#0F172A] border-slate-800 hover:border-slate-700 hover:bg-[#131B2E]/70'
                     }`}
                   >
-                    {/* Top Row: Icon + Custom Pill */}
-                    <div className="flex items-center justify-between gap-3 mb-4">
+                    <div className="flex items-center justify-between gap-3 mb-3.5">
                       <div
-                        className={`w-11 h-11 rounded-xl border flex items-center justify-center transition-colors shadow-xs ${
+                        className={`w-10 h-10 rounded-xl border flex items-center justify-center transition-colors ${
                           isSelected
-                            ? 'bg-[#0F172A] text-white border-[#0F172A]'
-                            : 'bg-[#F4F4F0] text-[#1A1A1A] border-[#E2E8F0]'
+                            ? 'bg-[#0F766E]/20 text-[#2DD4BF] border-[#2DD4BF]/40'
+                            : 'bg-[#0B1220] text-slate-300 border-slate-800'
                         }`}
                       >
                         <ParentIcon className="w-5 h-5" />
                       </div>
 
-                      {/* Pill Badge */}
                       {isClassified ? (
-                        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase font-bold px-3 py-1.5 rounded-lg bg-[#F4F4F0] border border-[#E2E8F0] text-slate-700 tracking-wider">
-                          <Lock className="w-3 h-3 text-slate-500" />
-                          <span>CLASSIFIED SCOPE</span>
+                        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase font-semibold px-2.5 py-1 rounded-full bg-[#0B1220] border border-slate-700 text-slate-300 tracking-wider">
+                          <Lock className="w-3 h-3 text-slate-400" />
+                          <span>Classified Scope</span>
                         </span>
                       ) : (
                         <span
-                          className={`inline-flex items-center gap-1.5 font-mono text-[10px] uppercase font-bold px-3 py-1.5 rounded-lg border tracking-wider transition-all ${
+                          className={`inline-flex items-center gap-1.5 font-mono text-[10px] uppercase font-semibold px-2.5 py-1 rounded-full border tracking-wider transition-colors ${
                             isSelected
-                              ? 'bg-[#0F172A] text-white border-[#0F172A] shadow-xs'
-                              : 'bg-[#F4F4F0] text-[#1A1A1A] border-[#E2E8F0] group-hover:border-slate-300'
+                              ? 'bg-[#2DD4BF]/10 text-[#2DD4BF] border-[#2DD4BF]/35'
+                              : 'bg-[#0B1220] text-slate-400 border-slate-800'
                           }`}
                         >
-                          <span>EXPLORE {subCount} SUB-SECTORS</span>
+                          <span>{subCount} Focus Areas</span>
                           <ArrowRight className="w-3 h-3" />
                         </span>
                       )}
                     </div>
 
-                    {/* Title & Description */}
-                    <h3 className="font-heading text-lg sm:text-xl font-bold tracking-[-0.015em] text-[#1A1A1A] leading-snug">
+                    <h3 className="font-heading text-lg font-bold tracking-tight text-white leading-snug">
                       {vertical.title}
                     </h3>
-                    <p className="mt-2 text-xs sm:text-sm text-[#475569] leading-relaxed">
+                    <p className="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
                       {vertical.description}
                     </p>
+                  </button>
 
-                    {/* Domain Tag */}
-                    <div className="mt-4 pt-3 border-t border-[#E2E8F0] flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-slate-500">
-                      <span>Domain Scope</span>
-                      <span className="text-[#1A1A1A] font-semibold">
-                        [ {vertical.tag.split('//')[0].trim()} ]
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Mobile-Only Inline Accordion (Slides down directly on small screens) */}
+                  {/* Mobile Inline Accordion */}
                   <div className="lg:hidden">
                     <AnimatePresence>
                       {isSelected && (
@@ -145,54 +258,10 @@ export const Industries: React.FC = () => {
                           initial={{ opacity: 0, height: 0 }}
                           animate={{ opacity: 1, height: 'auto' }}
                           exit={{ opacity: 0, height: 0 }}
-                          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                          className="overflow-hidden mt-2 mb-4"
+                          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                          className="overflow-hidden mt-3 mb-2"
                         >
-                          <div className="p-4 sm:p-5 rounded-2xl bg-[#F8F9FA] border border-[#E2E8F0] shadow-xs space-y-3">
-                            {vertical.subSectors ? (
-                              vertical.subSectors.map((sub: SubSectorItem, sIdx: number) => {
-                                const MicroIcon = MICRO_ICON_MAP[sub.iconName] || Package;
-                                const subLetter = String.fromCharCode(65 + sIdx);
-
-                                return (
-                                  <div
-                                    key={sub.id}
-                                    className="p-4 rounded-xl bg-white border border-[#E2E8F0] shadow-2xs text-left"
-                                  >
-                                    <div className="flex items-center justify-between gap-2 mb-1.5">
-                                      <div className="flex items-center gap-1.5">
-                                        <MicroIcon className="w-3.5 h-3.5 text-slate-700" />
-                                        <span className="font-mono text-[9px] uppercase tracking-wider text-slate-400 font-bold">
-                                          Sub-Sector {subLetter}
-                                        </span>
-                                      </div>
-                                      <span className="font-mono text-[8px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#F4F4F0] border border-[#E2E8F0] text-slate-700 font-semibold">
-                                        {sub.statusTag}
-                                      </span>
-                                    </div>
-                                    <h4 className="font-subheading text-xs font-bold text-[#1A1A1A]">
-                                      {sub.title}
-                                    </h4>
-                                    <p className="mt-1 text-[11px] text-[#475569] leading-relaxed">
-                                      {sub.description}
-                                    </p>
-                                  </div>
-                                );
-                              })
-                            ) : (
-                              <div className="p-4 rounded-xl bg-white border border-[#E2E8F0] text-left space-y-2">
-                                <div className="flex items-center gap-2 text-slate-700">
-                                  <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                                  <span className="font-mono text-[10px] uppercase font-bold tracking-wider">
-                                    Confidentiality Protocol
-                                  </span>
-                                </div>
-                                <p className="text-xs text-[#475569] leading-relaxed">
-                                  To uphold strict non-disclosure agreements (NDAs), project architectures and internal tech frameworks for strategic defense are completely anonymized.
-                                </p>
-                              </div>
-                            )}
-                          </div>
+                          {renderDetailPanel(vertical)}
                         </motion.div>
                       )}
                     </AnimatePresence>
@@ -202,123 +271,20 @@ export const Industries: React.FC = () => {
             })}
           </div>
 
-          {/* Right Column (7 cols on desktop): Right-Expanded Content Display Panel */}
-          <div className="hidden lg:block lg:col-span-7 sticky top-28">
+          {/* Right Column (Desktop Sticky Detail Panel) */}
+          <div className="hidden lg:block lg:col-span-7 sticky top-24">
             <AnimatePresence mode="wait">
               <motion.div
                 key={selectedVertical.id}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                className="rounded-2xl bg-white border border-[#E2E8F0] p-8 sm:p-9 shadow-sm text-left flex flex-col justify-between min-h-[480px]"
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.2, ease: 'easeOut' }}
               >
-                <div>
-                  {/* Right Panel Header */}
-                  <div className="flex items-center justify-between gap-3 mb-6 pb-4 border-b border-[#E2E8F0]">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-[10px] uppercase font-bold px-2.5 py-1 rounded-md bg-[#F4F4F0] border border-[#E2E8F0] text-[#1A1A1A] tracking-wider">
-                        [ {selectedVertical.tag} ]
-                      </span>
-                    </div>
-
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500 font-semibold">
-                      {selectedVertical.subSectors ? `${selectedVertical.subSectors.length} Deployed Sub-Sectors` : 'Classified Scope'}
-                    </span>
-                  </div>
-
-                  {/* Header Title */}
-                  <div className="mb-6">
-                    <h3 className="font-heading text-2xl font-bold tracking-[-0.015em] text-[#1A1A1A]">
-                      {selectedVertical.title}
-                    </h3>
-                    <p className="mt-2 text-sm text-[#475569] leading-relaxed">
-                      {selectedVertical.description}
-                    </p>
-                  </div>
-
-                  {/* Sub-Sectors Display (Position 1, 2, 3) */}
-                  {selectedVertical.subSectors && selectedVertical.subSectors.length > 0 ? (
-                    <div className="space-y-4">
-                      {selectedVertical.subSectors.map((sub: SubSectorItem, sIdx: number) => {
-                        const MicroIcon = MICRO_ICON_MAP[sub.iconName] || Package;
-                        const subLetter = String.fromCharCode(65 + sIdx);
-
-                        return (
-                          <div
-                            key={sub.id}
-                            className="p-5 rounded-xl bg-[#F8F9FA] border border-[#E2E8F0] hover:border-slate-300 transition-all shadow-2xs text-left"
-                          >
-                            {/* Top Micro-Row: Micro-Icon + Sub-Sector Identifier + Status Pill */}
-                            <div className="flex items-center justify-between gap-2 mb-2">
-                              <div className="flex items-center gap-2">
-                                <MicroIcon className="w-4 h-4 text-slate-700" />
-                                <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500 font-bold">
-                                  Sub-Sector {subLetter}
-                                </span>
-                              </div>
-
-                              <span className="font-mono text-[9px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white border border-[#E2E8F0] text-slate-700 font-semibold shadow-2xs">
-                                {sub.statusTag}
-                              </span>
-                            </div>
-
-                            {/* Sub-Sector Content */}
-                            <h4 className="font-subheading text-base font-bold text-[#1A1A1A]">
-                              {sub.title}
-                            </h4>
-                            <p className="mt-1.5 text-xs sm:text-sm text-[#475569] leading-relaxed font-normal">
-                              {sub.description}
-                            </p>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  ) : (
-                    /* Position 4: Strategic & Defense Confidentiality Panel */
-                    <div className="p-7 rounded-xl bg-[#F8F9FA] border border-[#E2E8F0] space-y-4 text-left">
-                      <div className="flex items-center gap-2 text-slate-800">
-                        <div className="w-8 h-8 rounded-lg bg-white border border-[#E2E8F0] flex items-center justify-center shadow-xs">
-                          <Lock className="w-4 h-4 text-slate-700" />
-                        </div>
-                        <div>
-                          <span className="font-mono text-[11px] uppercase font-bold tracking-wider block text-[#1A1A1A]">
-                            National Security Compliance
-                          </span>
-                          <span className="font-mono text-[10px] text-slate-500 uppercase">
-                            Non-Disclosure Enforced
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="p-4 rounded-lg bg-white border border-[#E2E8F0] shadow-2xs">
-                        <p className="text-sm text-[#1A1A1A] leading-relaxed font-medium">
-                          "To uphold strict non-disclosure agreements (NDAs), project architectures and internal tech frameworks for strategic defense are completely anonymized."
-                        </p>
-                      </div>
-
-                      <div className="flex items-center gap-2 pt-2 text-xs font-mono text-slate-500">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                        <span>Zero-Trust Infrastructure &amp; Multi-Tier Air-Gapped Deployments</span>
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                {/* Right Panel Footer */}
-                <div className="mt-8 pt-4 border-t border-[#E2E8F0] flex items-center justify-between text-xs font-mono text-slate-500">
-                  <span className="text-[10px] uppercase">Architecture Tier</span>
-                  <span className="text-[#1A1A1A] font-semibold text-[11px]">
-                    Validated Field Implementation
-                  </span>
-                </div>
+                {renderDetailPanel(selectedVertical)}
               </motion.div>
             </AnimatePresence>
           </div>
-        </div>
-
-        <div className="mt-16">
-          <BarcodeDivider label="SECTION // 03-04" />
         </div>
       </div>
     </section>
