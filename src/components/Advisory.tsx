@@ -9,7 +9,6 @@ import {
   Calendar,
   ArrowUpRight
 } from 'lucide-react';
-import { PORTFOLIO_DATA } from '@/data/content';
 
 interface AdvisoryEngagement {
   id: string;
@@ -67,7 +66,11 @@ const ENGAGEMENTS: AdvisoryEngagement[] = [
 ];
 
 export const Advisory: React.FC = () => {
-  const { person } = PORTFOLIO_DATA;
+  const whatsappDiscoveryUrl =
+    "https://wa.me/923205270594?text=" +
+    encodeURIComponent(
+      "Hi Zain, I'd like to book a 20-minute discovery call regarding Advisory & Fractional Leadership."
+    );
 
   return (
     <section
@@ -214,7 +217,9 @@ export const Advisory: React.FC = () => {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-              href={`mailto:${person.email}?subject=${encodeURIComponent('20-Minute Discovery Call — Advisory & Fractional Leadership')}`}
+              href={whatsappDiscoveryUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white font-semibold text-sm transition-all shadow-md"
             >
               <Calendar className="w-4 h-4 text-[#2DD4BF]" />
