@@ -167,23 +167,43 @@ export const Hero: React.FC = () => {
               </a>
             </motion.div>
 
-            {/* Factual Executive Credentials Strip */}
+            {/* Space-Constrained Executive Credentials Area (Preserves Viewport Height) */}
             <motion.div
               variants={lineVariants}
-              className="mt-7 pt-5 border-t border-[#E2E8F0] flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-[#475569]"
+              className="mt-5 pt-3.5 border-t border-[#E2E8F0] space-y-2.5"
             >
-              <span className="inline-flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0F766E]" aria-hidden="true" />
-                <strong className="text-[#0F172A] font-semibold">10+ Years</strong> Experience
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0F766E]" aria-hidden="true" />
-                <strong className="text-[#0F172A] font-semibold">50+</strong> Enterprise &amp; Institutional Engagements
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0F766E]" aria-hidden="true" />
-                <strong className="text-[#0F172A] font-semibold">PMP® • CSM® • Scrum@Scale® Practitioner</strong>
-              </span>
+              {/* Compact Inline Track-Record Metrics */}
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-mono text-[#475569]">
+                <span className="inline-flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#0F766E] shrink-0" aria-hidden="true" />
+                  <strong className="text-[#0F172A] font-semibold">10+ Years</strong> Experience
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#0F766E] shrink-0" aria-hidden="true" />
+                  <strong className="text-[#0F172A] font-semibold">50+</strong> Enterprise &amp; Institutional Engagements
+                </span>
+              </div>
+
+              {/* Two-Group Credentials Arrangement */}
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-x-4 gap-y-2 pt-2 border-t border-[#E2E8F0]/70">
+                <div className="sm:col-span-5 min-w-0">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#0F766E] font-semibold">
+                    Professional
+                  </div>
+                  <div className="text-[11px] sm:text-xs font-medium text-[#0F172A] leading-snug mt-0.5">
+                    PMP® • CSM® • Scrum@Scale® Practitioner
+                  </div>
+                </div>
+
+                <div className="sm:col-span-7 sm:border-l sm:border-[#E2E8F0] sm:pl-4 min-w-0">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#0F766E] font-semibold">
+                    Industry 4.0
+                  </div>
+                  <div className="text-[11px] sm:text-xs font-medium text-[#0F172A] leading-snug mt-0.5">
+                    UNIDO Industry 4.0 • Smart Manufacturing — UNIDO &amp; AIM Global
+                  </div>
+                </div>
+              </div>
             </motion.div>
           </div>
 
