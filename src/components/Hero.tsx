@@ -182,7 +182,7 @@ export const Hero: React.FC = () => {
               </span>
               <span className="inline-flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#0F766E]" aria-hidden="true" />
-                <strong className="text-[#0F172A] font-semibold">PMP® • CBAP® • CSM®</strong>
+                <strong className="text-[#0F172A] font-semibold">PMP® • CSM® • Scrum@Scale® Practitioner</strong>
               </span>
             </motion.div>
           </div>

@@ -3,8 +3,8 @@ import { Menu, X } from 'lucide-react';
 import { PORTFOLIO_DATA } from '@/data/content';
 
 const NAV_LINKS = [
-  { label: 'Expertise', href: '#expertise', id: 'expertise' },
   { label: 'Advisory', href: '#advisory', id: 'advisory' },
+  { label: 'Expertise', href: '#expertise', id: 'expertise' },
   { label: 'Industries', href: '#industries', id: 'industries' },
   { label: 'Career', href: '#experience', id: 'experience' },
   { label: 'Credentials', href: '#credentials', id: 'credentials' },
