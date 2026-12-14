@@ -37,7 +37,7 @@ const FLAGSHIP_CREDENTIALS = [
   {
     title: 'Scrum@Scale® Practitioner',
     subtitle: 'Scrum@Scale',
-    href: '/certifications/Certified%20Scrum%20Scale%20Practitioner%20by%20Scrum%40Scale.pdf'
+    href: '/certifications/Certified_Scrum_at_Scale_Practitioner.pdf'
   },
   {
     title: 'UNIDO Industry 4.0',

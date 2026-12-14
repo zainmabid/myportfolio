@@ -1350,7 +1350,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
         "issuer": "Scrum@Scale",
         "title": "Certified Scrum@Scale Practitioner",
         "year": "2023",
-        "credentialUrl": "/certifications/Certified%20Scrum%20Scale%20Practitioner%20by%20Scrum%40Scale.pdf",
+        "credentialUrl": "/certifications/Certified_Scrum_at_Scale_Practitioner.pdf",
         "issuerLogo": "/logos/scrum-at-scale.png"
     },
     {
@@ -1485,7 +1485,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
         "issuer": "cPanel",
         "title": "cPanel & WHM Sales Professional (CPSP)",
         "year": "2021",
-        "credentialUrl": "/certifications/cPanel-%26-WHM-Sales-Professional-CPSP-zainmabid.pdf",
+        "credentialUrl": "/certifications/cPanel-WHM-Sales-Professional-CPSP-zainmabid.pdf",
         "issuerLogo": "/logos/cpanel.png"
     },
     {
@@ -2090,7 +2090,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
         "issuer": "Scrum@Scale",
         "group": "Cloud, Security & Agile",
         "date": "2023",
-        "badgeUrl": "https://zain.zaintegrated.com/certifications/Certified%20Scrum%20Scale%20Practitioner%20by%20Scrum%40Scale.pdf",
+        "badgeUrl": "https://zain.zaintegrated.com/certifications/Certified_Scrum_at_Scale_Practitioner.pdf",
         "image": "/certifications/badges/certified-scrum-scale-practitioner.png",
         "category": "Enterprise Agile & Scaling",
         "verificationType": "Scrum@Scale Certified",
