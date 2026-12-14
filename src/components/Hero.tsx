@@ -1,10 +1,29 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ArrowDownRight, ExternalLink } from 'lucide-react';
 import { PORTFOLIO_DATA } from '@/data/content';
 
 export const Hero: React.FC = () => {
-  const { person } = PORTFOLIO_DATA;
+  const { person, heroHeadline } = PORTFOLIO_DATA;
+  const statements = heroHeadline.rotatingStatements;
+  const intervalMs = heroHeadline.rotationIntervalMs ?? 3800;
+
+  const shouldReduceMotion = useReducedMotion();
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  // Automatic rotation every 3.5-4s; pauses on hover and respects prefers-reduced-motion
+  useEffect(() => {
+    if (shouldReduceMotion || isPaused || statements.length <= 1) return;
+
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % statements.length);
+    }, intervalMs);
+
+    return () => window.clearInterval(timer);
+  }, [shouldReduceMotion, isPaused, statements.length, intervalMs]);
+
+  const activeStatement = statements[activeIndex] || statements[0] || '';
 
   // Staggered clip-path & Y-axis reveal easing as specified: cubic-bezier(0.16, 1, 0.3, 1)
   const easeCurve = [0.16, 1, 0.3, 1] as const;
@@ -41,10 +60,10 @@ export const Hero: React.FC = () => {
   return (
     <section
       data-section-theme="light"
-      className="min-h-[100svh] flex items-center pt-20 pb-10 sm:pt-24 sm:pb-12 border-b border-[#E2E8F0] bg-[#FBFBFA]"
+      className="min-h-[100svh] w-full overflow-x-clip flex items-center pt-20 pb-10 sm:pt-24 sm:pb-12 border-b border-[#E2E8F0] bg-[#FBFBFA]"
     >
       <motion.div
-        className="w-full max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 text-left"
+        className="w-full min-w-0 max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 text-left"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -52,35 +71,79 @@ export const Hero: React.FC = () => {
         {/* 2-Column Split Layout (60% Text / 40% Visual Asset) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Column (60% ~ 7 cols in 12-col grid) */}
-          <div className="lg:col-span-7 flex flex-col justify-center">
-            {/* Tag / Capsule */}
+          <div className="lg:col-span-7 min-w-0 flex flex-col justify-center">
+            {/* Refined Editorial Eyebrow */}
             <motion.div variants={lineVariants} className="mb-4 sm:mb-5">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E2E8F0] font-mono text-[11px] uppercase tracking-wider text-[#1A1A1A] shadow-xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0F172A]" aria-hidden="true" />
-                [ STRATEGY &amp; OPERATIONS ]
+              <span className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-[#E2E8F0] font-mono text-[11px] uppercase tracking-[0.14em] text-[#0F172A] shadow-2xs">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0F766E]" aria-hidden="true" />
+                <span>Executive Technology Leadership</span>
               </span>
             </motion.div>
 
-            {/* Main Headline (Single H1 on Page with SEO Entity & Role) */}
-            <motion.div variants={lineVariants} className="overflow-hidden">
-              <h1 className="font-heading text-3xl sm:text-4xl lg:text-[clamp(2.25rem,3.6vw,3.35rem)] font-bold tracking-[-0.02em] text-[#1A1A1A] leading-[1.12]">
+            {/* Main Headline (Single H1 on Page with Dynamic Rotating Executive Statements) */}
+            <motion.div
+              variants={lineVariants}
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+              onFocus={() => setIsPaused(true)}
+              onBlur={() => setIsPaused(false)}
+            >
+              <h1 className="font-heading text-[1.75rem] sm:text-4xl lg:text-[clamp(2.25rem,3.5vw,3.3rem)] font-bold tracking-[-0.02em] text-[#1A1A1A] leading-[1.15] max-w-full break-words">
                 <span className="sr-only">
                   Zain M. Abid — Solutions Architect &amp; Enterprise Automation Consultant.{' '}
                 </span>
-                I build the physical tracking workflows that keep enterprise software{' '}
-                <span className="text-[#1A1A1A] underline decoration-slate-300 underline-offset-8">accurate</span>.
+                <span className="block text-[#1A1A1A]">
+                  {heroHeadline.staticPrefix}
+                </span>
+
+                {/* Stable CSS Grid Stack: Locks Exact Tallest Headline Height to Prevent Layout Jump */}
+                <span
+                  className="grid grid-cols-1 mt-1 sm:mt-1.5 w-full min-w-0"
+                  aria-live="polite"
+                  aria-atomic="true"
+                >
+                  {/* Invisible height-reserver placeholders for every statement */}
+                  {statements.map((statement, idx) => (
+                    <span
+                      key={`sizer-${idx}`}
+                      aria-hidden="true"
+                      className="invisible pointer-events-none select-none col-start-1 row-start-1 pb-1 min-w-0"
+                    >
+                      {statement}
+                    </span>
+                  ))}
+
+                  {/* Active animated rotating headline in restrained executive teal */}
+                  <span className="col-start-1 row-start-1 relative overflow-hidden pb-1 min-w-0">
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.span
+                        key={activeStatement}
+                        initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -12 }}
+                        transition={{
+                          duration: shouldReduceMotion ? 0 : 0.45,
+                          ease: easeCurve
+                        }}
+                        className="block text-[#0F766E] underline decoration-[#0F766E]/25 underline-offset-8"
+                      >
+                        {activeStatement}
+                      </motion.span>
+                    </AnimatePresence>
+                  </span>
+                </span>
               </h1>
             </motion.div>
 
-            {/* Sub-text */}
+            {/* Executive Positioning Sub-text Spanning All 5 Core Capabilities */}
             <motion.p
               variants={lineVariants}
               className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-[17px] text-[#475569] font-normal leading-relaxed max-w-xl"
             >
-              10+ years in technology strategy and solutions architecture. Currently engineering bulletproof RFID, Barcode, and WIP systems that synchronize factory floor operations with digital ERP ledgers.
+              10+ years aligning technology leadership, enterprise software architecture, and digital transformation with measurable business growth—bridging cloud &amp; ERP ecosystems with RFID, IoT, and industrial automation.
             </motion.p>
 
-            {/* Direct Action Buttons - Solid Heavy Flat Shapes */}
+            {/* Direct Action Buttons */}
             <motion.div
               variants={lineVariants}
               className="mt-6 sm:mt-7 flex flex-wrap items-center gap-3.5"
@@ -90,18 +153,37 @@ export const Hero: React.FC = () => {
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white font-medium text-sm transition-all shadow-sm"
               >
                 <span>Work with me</span>
-                <ArrowDownRight className="w-4 h-4" />
+                <ArrowDownRight className="w-4 h-4 text-[#2DD4BF]" />
               </a>
 
               <a
                 href={person.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-slate-50 text-[#1A1A1A] border border-[#E2E8F0] font-medium text-sm transition-colors shadow-xs"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-slate-50 text-[#1A1A1A] border border-[#E2E8F0] hover:border-slate-300 font-medium text-sm transition-colors shadow-xs"
               >
                 <span>LinkedIn</span>
                 <ExternalLink className="w-3.5 h-3.5 text-[#475569]" />
               </a>
+            </motion.div>
+
+            {/* Factual Executive Credentials Strip */}
+            <motion.div
+              variants={lineVariants}
+              className="mt-7 pt-5 border-t border-[#E2E8F0] flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-[#475569]"
+            >
+              <span className="inline-flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0F766E]" aria-hidden="true" />
+                <strong className="text-[#0F172A] font-semibold">10+ Years</strong> Experience
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0F766E]" aria-hidden="true" />
+                <strong className="text-[#0F172A] font-semibold">50+</strong> Enterprise &amp; Institutional Engagements
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0F766E]" aria-hidden="true" />
+                <strong className="text-[#0F172A] font-semibold">PMP® • CBAP® • CSM®</strong>
+              </span>
             </motion.div>
           </div>
 

@@ -190,8 +190,15 @@ export interface JourneyData {
   milestones: JourneyMilestone[];
 }
 
+export interface HeroHeadlineConfig {
+  staticPrefix: string;
+  rotatingStatements: string[];
+  rotationIntervalMs?: number;
+}
+
 export interface PortfolioData {
   person: PersonInfo;
+  heroHeadline: HeroHeadlineConfig;
   journey: JourneyData;
   brands: Brand[];
   pillars: PillarItem[];
@@ -216,13 +223,25 @@ export const PORTFOLIO_DATA: PortfolioData = {
     headline: 'Founder & Managing Director, Zaintegrated Solutions | Connecting Physical Operations with Digital ERP',
     location: 'Lahore, Pakistan',
     relocationStatus: 'Open to relocation',
-    email: 'zainmabid@gmail.com',
+    email: 'info@zaintegrated.com',
     phone: '+92 320 527 0594',
     linkedin: 'https://www.linkedin.com/in/zainmabid/',
     yearsExperience: 10,
     avatar: '/zain-portrait.jpg',
     about:
       'For over a decade, I’ve operated at the intersection of enterprise software, technology leadership, and business scale. Today, I solve one of the most expensive leaks in supply chains: bridging the gap between fast-moving manufacturing floors and central ERP ledgers using custom RFID, barcode tracking, and Industry 4.0 automation.'
+  },
+
+  heroHeadline: {
+    staticPrefix: 'I turn business challenges into',
+    rotatingStatements: [
+      'Technology Leadership & Strategy.',
+      'Business Growth & Transformation.',
+      'Enterprise Software & Integration.',
+      'Digital Transformation & Innovation.',
+      'RFID, IoT & Industrial Automation.'
+    ],
+    rotationIntervalMs: 3800
   },
 
   journey: {
