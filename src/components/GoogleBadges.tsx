@@ -33,7 +33,7 @@ const BadgeTile: React.FC<BadgeTileProps> = ({ badge }) => (
     <div className="h-32 w-32 sm:h-40 sm:w-40 flex items-center justify-center shrink-0">
       <img
         src={badge.image}
-        alt={badge.label}
+        alt={`${badge.label} — Zain M. Abid Verified Digital Badge`}
         className="h-full w-full object-contain drop-shadow-sm transition-transform duration-200 group-hover:scale-105"
         loading="lazy"
       />

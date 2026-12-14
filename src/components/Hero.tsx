@@ -61,9 +61,12 @@ export const Hero: React.FC = () => {
               </span>
             </motion.div>
 
-            {/* Main Headline */}
+            {/* Main Headline (Single H1 on Page with SEO Entity & Role) */}
             <motion.div variants={lineVariants} className="overflow-hidden">
               <h1 className="font-heading text-3xl sm:text-4xl lg:text-[clamp(2.25rem,3.6vw,3.35rem)] font-bold tracking-[-0.02em] text-[#1A1A1A] leading-[1.12]">
+                <span className="sr-only">
+                  Zain M. Abid — Solutions Architect &amp; Enterprise Automation Consultant.{' '}
+                </span>
                 I build the physical tracking workflows that keep enterprise software{' '}
                 <span className="text-[#1A1A1A] underline decoration-slate-300 underline-offset-8">accurate</span>.
               </h1>
@@ -123,14 +126,14 @@ export const Hero: React.FC = () => {
                   {/* Studio Black & White Portrait (Default) */}
                   <img
                     src="/zain-portrait-bw.jpg"
-                    alt={person.name}
+                    alt="Zain M. Abid - Fractional CTO & Enterprise Solutions Architect Portrait"
                     className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-102"
                     loading="eager"
                   />
                   {/* Studio Full Color Portrait (Smoothly reveals on Hover) */}
                   <img
                     src="/zain-portrait.jpg"
-                    alt={`${person.name} Color Portrait`}
+                    alt="Zain M. Abid - RFID & Enterprise Automation Consultant Color Portrait"
                     className="absolute inset-0 w-full h-full object-cover object-top opacity-0 transition-all duration-700 ease-out group-hover:opacity-100 group-hover:scale-102"
                     loading="eager"
                   />
@@ -151,7 +154,7 @@ export const Hero: React.FC = () => {
                     </div>
                     <img
                       src="/logos/zma.png"
-                      alt="ZMA"
+                      alt="Zain M. Abid - ZMA Logo"
                       className="h-5 sm:h-6 w-auto object-contain bg-white rounded p-0.5 border border-[#E2E8F0] shrink-0 shadow-xs"
                     />
                   </div>

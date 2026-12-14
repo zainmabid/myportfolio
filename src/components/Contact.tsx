@@ -100,7 +100,7 @@ export const Contact: React.FC = () => {
               <div className="bg-white p-2.5 rounded-xl shadow-md mb-3.5 transition-transform duration-200 group-hover:scale-103">
                 <img
                   src="/google-review-qr.png"
-                  alt="Scan or click to leave a Google review"
+                  alt="Zain M. Abid - Google Review QR Code"
                   className="w-28 h-28 sm:w-32 sm:h-32 object-contain"
                   style={{ imageRendering: 'pixelated' }}
                   loading="lazy"
@@ -142,7 +142,7 @@ export const Contact: React.FC = () => {
           <div className="flex items-center gap-3">
             <img
               src="/logos/zma.png"
-              alt="ZMA"
+              alt="Zain M. Abid - ZMA Logo"
               className="h-6 w-auto object-contain bg-white rounded p-0.5 border border-[#E2E8F0] shadow-xs"
             />
             <div>

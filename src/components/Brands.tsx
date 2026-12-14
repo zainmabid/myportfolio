@@ -98,7 +98,7 @@ export const Brands: React.FC = () => {
                 {brand.logo && (
                   <img
                     src={brand.logo}
-                    alt={brand.name}
+                    alt={`${brand.name} — Enterprise Engagement with Zain M. Abid`}
                     className="h-10 sm:h-12 w-auto max-w-[90%] sm:max-w-[92%] object-contain"
                     loading="lazy"
                   />
@@ -120,7 +120,7 @@ export const Brands: React.FC = () => {
                 {brand.logo && (
                   <img
                     src={brand.logo}
-                    alt={brand.name}
+                    alt={`${brand.name} — Enterprise Engagement with Zain M. Abid`}
                     className="h-11 sm:h-14 w-auto max-w-full object-contain"
                     loading="lazy"
                   />
@@ -142,7 +142,7 @@ export const Brands: React.FC = () => {
                 {brand.logo && (
                   <img
                     src={brand.logo}
-                    alt={brand.name}
+                    alt={`${brand.name} — Enterprise Engagement with Zain M. Abid`}
                     className="h-10 sm:h-12 w-auto max-w-[90%] sm:max-w-[92%] object-contain"
                     loading="lazy"
                   />

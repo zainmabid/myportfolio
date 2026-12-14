@@ -96,7 +96,7 @@ export const Navbar: React.FC = () => {
             >
               <img
                 src="/logos/zma.png"
-                alt="ZMA"
+                alt="Zain M. Abid - ZMA Logo"
                 className="h-full w-auto object-contain"
               />
             </div>
