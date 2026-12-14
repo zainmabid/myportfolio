@@ -4,7 +4,7 @@ import { ArrowDownRight, ExternalLink } from 'lucide-react';
 import { PORTFOLIO_DATA } from '@/data/content';
 
 export const Hero: React.FC = () => {
-  const { person, heroHeadline } = PORTFOLIO_DATA;
+  const { person, heroHeadline, vCard } = PORTFOLIO_DATA;
   const statements = heroHeadline.rotatingStatements;
   const intervalMs = heroHeadline.rotationIntervalMs ?? 3800;
 
@@ -224,7 +224,7 @@ export const Hero: React.FC = () => {
                 </div>
 
                 {/* High-contrast, Professional Portrait (Black & White by default, Full Color on hover) */}
-                <div className="relative aspect-square max-h-[46vh] w-full overflow-hidden bg-slate-100">
+                <div className="relative aspect-[1/0.92] max-h-[38vh] w-full overflow-hidden bg-slate-100">
                   {/* Studio Black & White Portrait (Default LCP Image) */}
                   <img
                     src="/zain-portrait-bw.jpg"
@@ -267,6 +267,36 @@ export const Hero: React.FC = () => {
                     <span>Zaintegrated Solutions</span>
                     <span className="text-[#1A1A1A] font-medium">Lahore, PK</span>
                   </div>
+
+                  {/* Compact Executive vCard Contact-Save QR Strip */}
+                  <a
+                    href={vCard.vcfFile}
+                    download="Zain-M-Abid.vcf"
+                    title="Scan with your phone camera or click to download vCard contact"
+                    className="mt-2.5 pt-2.5 border-t border-[#E2E8F0] flex items-center gap-3.5 group/qr rounded-xl hover:bg-[#FBFBFA] transition-colors p-1.5 -mx-1.5"
+                  >
+                    <div className="w-[82px] h-[82px] sm:w-[88px] sm:h-[88px] shrink-0 rounded-xl bg-white border border-[#E2E8F0] group-hover/qr:border-[#0F766E]/50 p-1 shadow-2xs flex items-center justify-center transition-colors">
+                      <img
+                        src={vCard.qrImage}
+                        alt="Zain M. Abid vCard QR Code — Scan to Save Contact"
+                        className="w-full h-full object-contain"
+                        style={{ imageRendering: 'pixelated' }}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <div className="min-w-0 flex-1 text-left">
+                      <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#0F766E] font-bold leading-tight">
+                        {vCard.heading}
+                      </div>
+                      <div className="font-heading text-xs sm:text-[13px] font-bold text-[#0F172A] leading-snug mt-1">
+                        {vCard.subline}
+                      </div>
+                      <div className="font-mono text-[10px] text-[#475569] mt-1 leading-tight">
+                        vCard • Mobile &amp; Emails
+                      </div>
+                    </div>
+                  </a>
                 </div>
               </div>
             </motion.div>

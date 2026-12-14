@@ -174,8 +174,23 @@ export interface HeroHeadlineConfig {
   rotationIntervalMs?: number;
 }
 
+export interface VCardContactConfig {
+  fullName: string;
+  mobile: string;
+  personalEmail: string;
+  workEmail: string;
+  organization: string;
+  website: string;
+  title: string;
+  qrImage: string;
+  vcfFile: string;
+  heading: string;
+  subline: string;
+}
+
 export interface PortfolioData {
   person: PersonInfo;
+  vCard: VCardContactConfig;
   heroHeadline: HeroHeadlineConfig;
   journey: JourneyData;
   brands: Brand[];
@@ -204,6 +219,20 @@ export const PORTFOLIO_DATA: PortfolioData = {
     avatar: '/zain-portrait.jpg',
     about:
       'For over a decade, I’ve operated at the intersection of enterprise software, technology leadership, and business scale. Today, I solve one of the most expensive leaks in supply chains: bridging the gap between fast-moving manufacturing floors and central ERP ledgers using custom RFID, barcode tracking, and Industry 4.0 automation.'
+  },
+
+  vCard: {
+    fullName: 'Zain M. Abid',
+    mobile: '+923205270594',
+    personalEmail: 'zainmabid@gmail.com',
+    workEmail: 'info@zaintegrated.com',
+    organization: 'ZAIntegrated Solutions',
+    website: 'https://zaintegrated.com',
+    title: 'Founder & Managing Director | Solutions Architect & Consultant',
+    qrImage: '/zain-vcard-qr.png',
+    vcfFile: '/Zain-M-Abid.vcf',
+    heading: 'SCAN TO SAVE CONTACT',
+    subline: "Let's Connect & Collaborate"
   },
 
   heroHeadline: {
