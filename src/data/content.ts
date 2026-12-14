@@ -1676,6 +1676,32 @@ export const PORTFOLIO_DATA: PortfolioData = {
 
   badges: [
     {
+      id: 'ibm-z-day-2026-ai-and-data',
+      title: 'IBM Z Day 2026 — AI and Data',
+      shortLabel: 'IBM Z Day 2026 — AI and Data',
+      issuer: 'IBM Infrastructure',
+      group: 'PMI & IBM',
+      date: '2026',
+      badgeUrl: '',
+      image: '/badges/ibm/ibm-z-day-2026-ai-and-data.png',
+      category: 'Enterprise AI & Data',
+      verificationType: 'IBM Verified',
+      description: 'Verified IBM Infrastructure credential from IBM Z Day 2026 covering enterprise AI and data systems.'
+    },
+    {
+      id: 'ibm-z-day-2026-modernization',
+      title: 'IBM Z Day 2026 — Modernization',
+      shortLabel: 'IBM Z Day 2026 — Modernization',
+      issuer: 'IBM Infrastructure',
+      group: 'PMI & IBM',
+      date: '2026',
+      badgeUrl: '',
+      image: '/badges/ibm/ibm-z-day-2026-modernization.png',
+      category: 'Enterprise Modernization',
+      verificationType: 'IBM Verified',
+      description: 'Verified IBM Infrastructure credential from IBM Z Day 2026 covering enterprise application and systems modernization.'
+    },
+    {
       id: 'cisco-endpoint-security',
       title: 'CISCO — Endpoint Security',
       shortLabel: 'CISCO — Endpoint Security',
