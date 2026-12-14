@@ -62,7 +62,7 @@ export const Navbar: React.FC = () => {
     { label: 'Expertise', href: '#expertise' },
     { label: 'Advisory', href: '#advisory' },
     { label: 'Industries', href: '#industries' },
-    { label: 'Experience', href: '#experience' },
+    { label: 'Career', href: '#experience' },
     { label: 'Credentials', href: '#credentials' },
     { label: 'Contact', href: '#contact' }
   ];
