@@ -12,6 +12,7 @@ import { Skills } from '@/components/Skills';
 import { Certifications } from '@/components/Certifications';
 import { GoogleBadges } from '@/components/GoogleBadges';
 import { Education } from '@/components/Education';
+import { Advisory } from '@/components/Advisory';
 import { Contact } from '@/components/Contact';
 
 export const App: React.FC = () => {
@@ -31,6 +32,7 @@ export const App: React.FC = () => {
           <Certifications />
           <GoogleBadges />
           <Education />
+          <Advisory />
         </main>
         <Contact />
       </div>
